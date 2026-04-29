@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Hills Restaurant – Authentic Tamil Food in Abu Dhabi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C8963E;
+      --gold-light: #E8B86D;
+      --dark: #1A0F00;
+      --dark2: #2E1A00;
+      --cream: #FFF8F0;
+      --red: #A82020;
+      --text: #3D2200;
+      --muted: #7A5C3A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(26,15,0,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,150,62,0.3);
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: #E8D5B7; text-decoration: none; font-size: 0.88rem;
+      font-weight: 500; letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold); color: var(--dark);
+      padding: 10px 24px; border-radius: 4px;
+      font-weight: 600; font-size: 0.85rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(26,15,0,0.72) 0%, rgba(26,15,0,0.45) 50%, rgba(26,15,0,0.85) 100%),
+        url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; padding: 120px 20px 80px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,150,62,0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 7px 20px; border-radius: 30px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900; color: #fff;
+      line-height: 1.1; margin-bottom: 12px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #E8D5B7; font-weight: 400;
+      font-style: italic; margin-bottom: 20px;
+    }
+    .hero-location {
+      color: var(--gold); font-size: 0.9rem;
+      font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 40px;
+    }
+    .hero-location::before { content: '📍 '; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      padding: 16px 40px; border-radius: 4px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.5px;
+      transition: all 0.2s; box-shadow: 0 4px 20px rgba(200,150,62,0.4);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,150,62,0.5); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.6); color: #fff;
+      padding: 16px 40px; border-radius: 4px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--gold);
+      padding: 18px 40px;
+      display: flex; justify-content: center; gap: 60px;
+      flex-wrap: wrap;
+    }
+    .strip-item {
+      color: var(--dark); font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 20px; }
+    .section-label {
+      text-align: center;
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; text-align: center;
+      color: var(--dark); margin-bottom: 16px;
+    }
+    .section-desc {
+      text-align: center; color: var(--muted);
+      font-size: 1.05rem; max-width: 620px;
+      margin: 0 auto 60px; line-height: 1.75;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: var(--gold);
+      margin: 0 auto 20px; border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--dark); }
+    .about-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 70px; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative; border-radius: 8px; overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 460px; object-fit: cover; display: block;
+      border-radius: 8px;
+    }
+    .about-img-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: var(--gold); color: var(--dark);
+      padding: 12px 20px; border-radius: 6px;
+      font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .about .section-label { text-align: left; }
+    .about .section-title { text-align: left; color: #fff; }
+    .about .divider { margin: 0 0 20px; }
+    .about-text { color: #C8B49A; line-height: 1.85; font-size: 1rem; margin-bottom: 20px; }
+    .about-stats {
+      display: flex; gap: 40px; margin-top: 36px;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--gold);
+    }
+    .stat-lbl { font-size: 0.78rem; color: #9A8070; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ── SIGNATURE DISHES ── */
+    .dishes { background: var(--cream); }
+    .dishes-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .dish-card {
+      background: #fff; border-radius: 10px;
+      overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .dish-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.13); }
+    .dish-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .dish-body { padding: 22px 24px; }
+    .dish-tag {
+      display: inline-block;
+      background: #FFF3E0; color: var(--gold);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .dish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 700; color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .dish-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 16px; }
+    .dish-price { font-weight: 700; color: var(--red); font-size: 1.05rem; }
+
+    /* ── WHY US ── */
+    .why { background: #FDF2E4; }
+    .why-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+    }
+    .why-card {
+      background: #fff; border-radius: 10px; padding: 36px 24px;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform 0.2s;
+    }
+    .why-card:hover { transform: translateY(-4px); }
+    .why-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .why-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--dark);
+      margin-bottom: 10px;
+    }
+    .why-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+    /* ── MENU BANNER ── */
+    .menu-banner {
+      background:
+        linear-gradient(135deg, rgba(26,15,0,0.88), rgba(168,32,32,0.75)),
+        url('https://images.unsplash.com/photo-1567337710282-00832b415979?w=1400&q=80') center/cover no-repeat;
+      padding: 100px 20px; text-align: center;
+    }
+    .menu-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #fff; font-weight: 700; margin-bottom: 16px;
+    }
+    .menu-banner p { color: #E8D5B7; font-size: 1.1rem; margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--dark); }
+    .testimonials .section-title { color: #fff; }
+    .testi-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,150,62,0.2);
+      border-radius: 10px; padding: 32px 28px;
+    }
+    .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 3px; }
+    .testi-text { color: #C8B49A; font-size: 0.95rem; line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--dark); font-size: 1rem;
+    }
+    .testi-name { font-weight: 600; color: #fff; font-size: 0.9rem; }
+    .testi-loc { color: #7A6A5A; font-size: 0.78rem; margin-top: 2px; }
+
+    /* ── HOURS + LOCATION ── */
+    .info-section { background: var(--cream); }
+    .info-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+    .info-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--dark); margin-bottom: 24px;
+    }
+    .hours-list { list-style: none; }
+    .hours-list li {
+      display: flex; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid #EDE0D0;
+      font-size: 0.92rem; color: var(--muted);
+    }
+    .hours-list li span:last-child { font-weight: 600; color: var(--text); }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-icon { font-size: 1.3rem; margin-top: 2px; }
+    .contact-label { font-size: 0.75rem; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .contact-val { color: var(--text); font-size: 0.95rem; line-height: 1.55; }
+    .contact-val a { color: var(--text); text-decoration: none; }
+    .contact-val a:hover { color: var(--gold); }
+
+    /* ── CTA FOOTER ── */
+    .cta-footer {
+      background: var(--gold);
+      padding: 80px 20px; text-align: center;
+    }
+    .cta-footer h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark); font-weight: 900; margin-bottom: 14px;
+    }
+    .cta-footer p { color: var(--dark2); font-size: 1.05rem; margin-bottom: 36px; opacity: 0.8; }
+    .btn-dark {
+      background: var(--dark); color: #fff;
+      padding: 16px 44px; border-radius: 4px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.5px;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-dark:hover { background: var(--dark2); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: #7A6A5A;
+      text-align: center; padding: 30px 20px;
+      font-size: 0.82rem; border-top: 1px solid rgba(200,150,62,0.15);
+    }
+    footer span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .about-grid, .info-grid { grid-template-columns: 1fr; gap: 40px; }
+      .dishes-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .dishes-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .strip { gap: 20px; flex-direction: column; text-align: center; }
+      .about-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Seven Hills</div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#dishes">Menu</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#info">Visit Us</a></li>
+  </ul>
+  <a href="tel:+97100000000" class="nav-cta">Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Authentic Tamil Cuisine</div>
+  <h1>Seven Hills<br /><span>Restaurant</span></h1>
+  <p class="hero-sub">The Soul of Tamil Nadu, Served in Abu Dhabi</p>
+  <p class="hero-location">Abu Dhabi, UAE</p>
+  <div class="hero-btns">
+    <a href="#dishes" class="btn-primary">Explore Our Menu</a>
+    <a href="#info" class="btn-outline">Find Us</a>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-item">🍛 100% Authentic Recipes</span>
+  <span class="strip-item">🌿 Fresh Ingredients Daily</span>
+  <span class="strip-item">👨‍🍳 Traditional Tamil Chefs</span>
+  <span class="strip-item">🕌 Halal Certified</span>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800&q=80" alt="Tamil food spread" />
+      <div class="about-img-badge">Est. Since 2010</div>
+    </div>
+    <div>
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Born from the Heart of Tamil Nadu</h2>
+      <div class="divider"></div>
+      <p class="about-text">
+        Seven Hills was founded with one simple mission — to bring the warmth, colour, and bold flavours of authentic Tamil home cooking to the heart of Abu Dhabi. Every recipe has been passed down through generations, prepared with love and served with pride.
+      </p>
+      <p class="about-text">
+        From the aromatic spices of Chettinad to the coastal flavours of Madurai, our kitchen celebrates the full spectrum of Tamil culinary heritage. We invite you to sit, share, and savour.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">15+</div>
+          <div class="stat-lbl">Years of Experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">80+</div>
+          <div class="stat-lbl">Menu Items</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10k+</div>
+          <div class="stat-lbl">Happy Guests</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISHES -->
+<section class="dishes" id="dishes">
+  <p class="section-label">Signature Dishes</p>
+  <h2 class="section-title">Taste the Tradition</h2>
+  <div class="divider"></div>
+  <p class="section-desc">Every dish is a story. We use stone-ground spices, fresh curry leaves, and time-honoured techniques to deliver flavours that linger long after the last bite.</p>
+
+  <div class="dishes-grid">
+    <div class="dish-card">
+      <img class="dish-img" src="https://images.unsplash.com/photo-1631452180539-96aca7d48617?w=600&q=80" alt="Chettinad Chicken Curry" />
+      <div class="dish-body">
+        <span class="dish-tag">Chef's Special</span>
+        <div class="dish-name">Chettinad Chicken Curry</div>
+        <p class="dish-desc">Slow-cooked chicken in a bold Chettinad masala with kalpasi, marathi mokku, and freshly ground coconut.</p>
+        <div class="dish-price">AED 38</div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-img" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600&q=80" alt="Ghee Rice" />
+      <div class="dish-body">
+        <span class="dish-tag">Best Seller</span>
+        <div class="dish-name">Ghee Rice & Dalcha</div>
+        <p class="dish-desc">Fragrant basmati rice cooked in pure ghee, served with rich lentil-based dalcha and raita.</p>
+        <div class="dish-price">AED 28</div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-img" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80" alt="Parotta" />
+      <div class="dish-body">
+        <span class="dish-tag">Street Classic</span>
+        <div class="dish-name">Flaky Parotta & Salna</div>
+        <p class="dish-desc">Layers of hand-folded parotta served alongside a fiery and tangy tomato salna — a Tamil street food icon.</p>
+        <div class="dish-price">AED 22</div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Banana Leaf Meals" />
+      <div class="dish-body">
+        <span class="dish-tag">Weekend Special</span>
+        <div class="dish-name">Banana Leaf Sapaddu</div>
+        <p class="dish-desc">A traditional Tamil feast on banana leaf — rice, sambar, rasam, three curries, papad, and payasam.</p>
+        <div class="dish-price">AED 45</div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-img" src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?w=600&q=80" alt="Dosa" />
+      <div class="dish-body">
+        <span class="dish-tag">Breakfast</span>
+        <div class="dish-name">Crispy Masala Dosa</div>
+        <p class="dish-desc">Paper-thin fermented rice crepe stuffed with spiced potato filling, served with coconut chutney and sambar.</p>
+        <div class="dish-price">AED 18</div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img class="dish-img" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&q=80" alt="Biryani" />
+      <div class="dish-body">
+        <span class="dish-tag">Crowd Favourite</span>
+        <div class="dish-name">Ambur Star Biryani</div>
+        <p class="dish-desc">The legendary Ambur-style biryani — seeraga samba rice, tender mutton, and a deeply aromatic short-grain spice blend.</p>
+        <div class="dish-price">AED 52</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <p class="section-label">Why Choose Us</p>
+  <h2 class="section-title">A Cut Above the Rest</h2>
+  <div class="divider"></div>
+  <p class="section-desc">We don't just serve food — we create an experience rooted in culture, quality, and community.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🌶️</div>
+      <div class="why-title">Authentic Recipes</div>
+      <p class="why-desc">Every dish follows time-tested recipes straight from Tamil Nadu, untouched by shortcuts or compromises.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌿</div>
+      <div class="why-title">Fresh Every Day</div>
+      <p class="why-desc">We source fresh vegetables, spices, and meats daily. No pre-packaged masalas — everything ground in-house.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✅</div>
+      <div class="why-title">Halal Certified</div>
+      <p class="why-desc">All our meats are 100% Halal certified, giving you the confidence to dine with complete peace of mind.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🏡</div>
+      <div class="why-title">Family Friendly</div>
+      <p class="why-desc">Warm, welcoming, and spacious. We cater to families, groups, and corporate gatherings of all sizes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU BANNER -->
+<section class="menu-banner">
+  <h2>Hosting an Event or Catering?</h2>
+  <p>From corporate lunches to wedding feasts, we bring the flavours of Tamil Nadu to your special occasion. Custom menus available.</p>
+  <a href="tel:+97100000000" class="btn-primary">Talk to Our Team</a>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">What Guests Say</p>
+  <h2 class="section-title">Loved by Abu Dhabi</h2>
+  <div class="divider"></div>
+  <p class="section-desc" style="color:#9A8070;">Real words from real guests who experienced the taste of home.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The Chettinad Chicken here is absolutely unmatched. It took me straight back to Chennai. Seven Hills is our go-to every Friday night!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">R</div>
+        <div>
+          <div class="testi-name">Ravi Krishnamurthy</div>
+          <div class="testi-loc">Abu Dhabi, UAE</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Finally found a place in Abu Dhabi that makes authentic parotta! The banana leaf meals on weekends are a must-try. Incredible value."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">F</div>
+        <div>
+          <div class="testi-name">Fatima Al Mansouri</div>
+          <div class="testi-loc">Abu Dhabi, UAE</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"We catered our family gathering through Seven Hills. The food was outstanding, the service was brilliant, and everyone asked for their number!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">P</div>
+        <div>
+          <div class="testi-name">Priya Subramaniam</div>
+          <div class="testi-loc">Abu Dhabi, UAE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS + LOCATION -->
+<section class="info-section" id="info">
+  <p class="section-label">Find Us</p>
+  <h2 class="section-title">Visit Seven Hills</h2>
+  <div class="divider"></div>
+  <div class="info-grid" style="margin-top:60px;">
+    <div class="info-block">
+      <h3>Opening Hours</h3>
+      <ul class="hours-list">
+        <li><span>Monday – Thursday</span><span>11:00 AM – 11:00 PM</span></li>
+        <li><span>Friday</span><span>12:00 PM – 12:00 AM</span></li>
+        <li><span>Saturday</span><span>10:00 AM – 12:00 AM</span></li>
+        <li><span>Sunday</span><span>10:00 AM – 11:00 PM</span></li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Contact & Location</h3>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">Seven Hills Restaurant<br />Mussafah District, Abu Dhabi<br />United Arab Emirates</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-val"><a href="tel:+97100000000">+971 00 000 0000</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:info@sevenhillsabudhabi.com">info@sevenhillsabudhabi.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🚗</span>
+        <div>
+          <div class="contact-label">Parking</div>
+          <div class="contact-val">Free parking available on-site</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-footer">
+  <h2>Ready to Experience Tamil Flavours?</h2>
+  <p>Reserve your table today and let us take you on a culinary journey through Tamil Nadu.</p>
+  <a href="tel:+97100000000" class="btn-dark">Reserve a Table Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>Seven Hills Restaurant</span> — Abu Dhabi, UAE. All rights reserved.</p>
+  <p style="margin-top:8px;">Authentic Tamil Cuisine &bull; Halal Certified &bull; Open 7 Days</p>
+</footer>
+
+</body>
+</html>

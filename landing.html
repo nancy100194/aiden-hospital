@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Hills Restaurant – Order Online</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --red: #c0392b;
+      --red-dark: #922b21;
+      --orange: #e67e22;
+      --bg: #f5f5f0;
+      --white: #fff;
+      --border: #e0ddd5;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --radius: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--red);
+      padding: 0 24px;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 200;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .nav-brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-brand .logo-circle { width:36px; height:36px; background:rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; }
+    .nav-brand .brand-text { color:#fff; font-size:17px; font-weight:800; }
+    .nav-right { display:flex; align-items:center; gap:12px; }
+    .nav-type-toggle { display:flex; background:rgba(0,0,0,0.2); border-radius:30px; padding:3px; }
+    .type-btn {
+      padding:5px 14px; border:none; border-radius:30px;
+      font-size:12.5px; font-weight:700; cursor:pointer;
+      color:rgba(255,255,255,0.7); background:transparent; transition:all 0.2s;
+    }
+    .type-btn.active { background:#fff; color:var(--red); }
+    .cart-btn {
+      background:rgba(255,255,255,0.15);
+      border:1.5px solid rgba(255,255,255,0.3);
+      color:#fff; padding:7px 14px; border-radius:30px;
+      font-size:13.5px; font-weight:700; cursor:pointer;
+      display:flex; align-items:center; gap:7px;
+      transition:all 0.2s;
+    }
+    .cart-btn:hover { background:rgba(255,255,255,0.25); }
+    .cart-count {
+      background:#fff; color:var(--red);
+      border-radius:50%; width:20px; height:20px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:11px; font-weight:800;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, var(--red-dark), var(--red), var(--orange));
+      padding: 36px 24px 32px;
+      text-align: center; color: #fff;
+    }
+    .hero h1 { font-size: clamp(22px, 5vw, 34px); font-weight: 900; margin-bottom: 6px; }
+    .hero p  { font-size: 14px; opacity: 0.85; margin-bottom: 20px; }
+    .hero-info { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+    .hero-pill {
+      background:rgba(255,255,255,0.15);
+      border:1px solid rgba(255,255,255,0.3);
+      border-radius:30px; padding:6px 16px;
+      font-size:12.5px; font-weight:600;
+      display:flex; align-items:center; gap:6px;
+    }
+
+    /* ── LAYOUT ── */
+    .page-body {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .menu-col { padding: 24px 24px 24px 24px; }
+    .cart-col { padding: 24px 24px 24px 0; position: sticky; top: 60px; }
+
+    /* ── CATEGORY TABS ── */
+    .cat-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .cat-tab {
+      padding: 8px 16px; border: 1.5px solid var(--border);
+      background: var(--white); border-radius: 30px;
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: all 0.18s;
+    }
+    .cat-tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .cat-tab:hover:not(.active) { border-color: var(--red); color: var(--red); }
+
+    /* ── CATEGORY SECTION ── */
+    .cat-section { margin-bottom: 32px; }
+    .cat-section.hidden { display: none; }
+    .cat-title { font-size: 18px; font-weight: 900; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid var(--border); }
+
+    /* ── ITEM CARD ── */
+    .items-list { display: flex; flex-direction: column; gap: 12px; }
+    .item-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 14px;
+      transition: all 0.2s;
+    }
+    .item-card:hover { border-color: #f0a080; box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .item-emoji {
+      width: 72px; height: 72px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; flex-shrink: 0;
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .item-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 6px; }
+    .item-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .item-price { font-size: 16px; font-weight: 900; color: var(--red); }
+    .item-badge {
+      font-size: 10.5px; font-weight: 700; padding: 2px 8px;
+      border-radius: 30px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .badge-popular { background: #fef3c7; color: #92400e; }
+    .badge-veg     { background: #dcfce7; color: #166534; }
+    .badge-spicy   { background: #fee2e2; color: #991b1b; }
+    .badge-new     { background: #ede9fe; color: #5b21b6; }
+
+    .add-btn {
+      background: var(--white); border: 2px solid var(--red);
+      color: var(--red); font-size: 20px; font-weight: 700;
+      width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.18s; flex-shrink: 0;
+    }
+    .add-btn:hover { background: var(--red); color: #fff; }
+
+    .qty-control {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .qty-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg); cursor: pointer;
+      font-size: 16px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.18s; color: var(--text);
+    }
+    .qty-btn:hover { border-color: var(--red); color: var(--red); }
+    .qty-num { font-size: 15px; font-weight: 800; min-width: 20px; text-align: center; }
+
+    /* ── CART PANEL ── */
+    .cart-panel {
+      background: var(--white); border-radius: 16px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      overflow: hidden;
+    }
+    .cart-head {
+      background: var(--red); color: #fff;
+      padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-head h3 { font-size: 15px; font-weight: 800; }
+    .cart-type-label { font-size: 11px; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 30px; font-weight: 600; }
+
+    .cart-empty {
+      padding: 40px 20px; text-align: center; color: var(--muted);
+    }
+    .cart-empty .empty-icon { font-size: 40px; margin-bottom: 10px; }
+    .cart-empty p { font-size: 13.5px; }
+
+    .cart-items { padding: 12px 14px; max-height: 300px; overflow-y: auto; }
+    .cart-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .ci-emoji { font-size: 26px; flex-shrink: 0; }
+    .ci-info  { flex: 1; min-width: 0; }
+    .ci-name  { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ci-price { font-size: 12px; color: var(--muted); }
+    .ci-qty   { display:flex; align-items:center; gap:6px; }
+    .ci-qty-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg); cursor: pointer;
+      font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .ci-qty-btn:hover { border-color: var(--red); color: var(--red); }
+    .ci-qty-num { font-size: 13px; font-weight: 800; min-width: 16px; text-align: center; }
+
+    .cart-summary { padding: 12px 14px; border-top: 1.5px solid var(--border); }
+    .summary-row { display:flex; justify-content:space-between; font-size:13px; margin-bottom:7px; }
+    .summary-row.total { font-size: 16px; font-weight: 900; border-top: 1.5px solid var(--border); padding-top: 10px; margin-top: 4px; }
+    .summary-row .val { font-weight: 700; }
+    .summary-row.total .val { color: var(--red); }
+
+    .btn-checkout {
+      width: 100%; padding: 13px;
+      background: var(--red); color: #fff;
+      border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      margin-top: 12px; transition: all 0.2s;
+    }
+    .btn-checkout:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-checkout:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+    /* ── CHECKOUT FORM ── */
+    .checkout-wrap {
+      display: none;
+      padding: 12px 14px;
+      border-top: 1.5px solid var(--border);
+    }
+    .checkout-wrap h4 { font-size: 14px; font-weight: 800; margin-bottom: 14px; }
+    .cf-group { margin-bottom: 11px; }
+    .cf-group label { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin-bottom:5px; }
+    .cf-group input,
+    .cf-group select,
+    .cf-group textarea {
+      width: 100%; padding: 9px 12px;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 13.5px; color: var(--text); background: var(--bg);
+      outline: none; transition: border-color 0.15s;
+    }
+    .cf-group input:focus,
+    .cf-group select:focus,
+    .cf-group textarea:focus { border-color: var(--red); background: #fff; }
+    .cf-group textarea { resize: vertical; min-height: 60px; }
+    .btn-place-order {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+      margin-top: 4px; transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(192,57,43,0.35);
+    }
+    .btn-place-order:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(192,57,43,0.45); }
+
+    /* ── ORDER SUCCESS ── */
+    .order-success {
+      display: none; padding: 28px 18px; text-align: center;
+    }
+    .order-success .tick  { font-size: 48px; margin-bottom: 12px; }
+    .order-success h4     { font-size: 17px; font-weight: 900; margin-bottom: 8px; }
+    .order-success p      { font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .order-success .order-id { display:inline-block; background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 6px 16px; font-size: 13px; font-weight: 800; margin: 12px 0 4px; letter-spacing: 1px; }
+    .btn-new-order { width:100%; padding:11px; background:var(--bg); border:1.5px solid var(--border); border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; margin-top:12px; transition:all 0.15s; }
+    .btn-new-order:hover { border-color:var(--red); color:var(--red); }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: #fff;
+      padding: 10px 20px; border-radius: 30px;
+      font-size: 13.5px; font-weight: 600;
+      display: none; align-items: center; gap: 8px;
+      z-index: 999; white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text); color: rgba(255,255,255,0.5);
+      text-align: center; padding: 18px 24px;
+      font-size: 13px; margin-top: 40px;
+    }
+    footer span { color: rgba(255,255,255,0.8); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 820px) {
+      .page-body { grid-template-columns: 1fr; }
+      .cart-col  { padding: 0 16px 24px; position: static; }
+      .menu-col  { padding: 20px 16px; }
+    }
+    @media(max-width: 480px) {
+      .nav-brand .brand-text { font-size: 15px; }
+      .nav-type-toggle       { display: none; }
+      .hero h1               { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="logo-circle">⛰️</div>
+    <span class="brand-text">Seven Hills</span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-type-toggle">
+      <button class="type-btn active" id="btn-delivery" onclick="setOrderType('delivery')">🛵 Delivery</button>
+      <button class="type-btn"        id="btn-pickup"   onclick="setOrderType('pickup')">🏃 Pickup</button>
+    </div>
+    <button class="cart-btn" onclick="scrollToCart()">
+      🛒 Cart <div class="cart-count" id="cart-count">0</div>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>⛰️ Seven Hills Restaurant</h1>
+  <p>Fresh, homemade food delivered to your door — or ready for pickup.</p>
+  <div class="hero-info">
+    <div class="hero-pill">⏱️ 25–40 min delivery</div>
+    <div class="hero-pill">🟢 Open Now · Closes 10 PM</div>
+    <div class="hero-pill">📍 7 Hill Street</div>
+    <div class="hero-pill">💳 Cash & Card accepted</div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="page-body">
+
+  <!-- MENU COLUMN -->
+  <div class="menu-col">
+
+    <!-- Category Tabs -->
+    <div class="cat-tabs" id="cat-tabs">
+      <button class="cat-tab active" onclick="filterCat('all',this)">All Items</button>
+      <button class="cat-tab" onclick="filterCat('starters',this)">🥗 Starters</button>
+      <button class="cat-tab" onclick="filterCat('mains',this)">🍽️ Mains</button>
+      <button class="cat-tab" onclick="filterCat('sides',this)">🍟 Sides</button>
+      <button class="cat-tab" onclick="filterCat('desserts',this)">🍮 Desserts</button>
+      <button class="cat-tab" onclick="filterCat('drinks',this)">🥤 Drinks</button>
+    </div>
+
+    <!-- Menu Sections (filled by JS) -->
+    <div id="menu-sections"></div>
+  </div>
+
+  <!-- CART COLUMN -->
+  <div class="cart-col" id="cart-col">
+    <div class="cart-panel">
+
+      <!-- Cart Header -->
+      <div class="cart-head">
+        <h3>🛒 Your Order</h3>
+        <span class="cart-type-label" id="cart-type-label">🛵 Delivery</span>
+      </div>
+
+      <!-- Empty State -->
+      <div class="cart-empty" id="cart-empty">
+        <div class="empty-icon">🍽️</div>
+        <p>Your cart is empty.<br/>Add items from the menu.</p>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="cart-items" id="cart-items" style="display:none"></div>
+
+      <!-- Summary -->
+      <div class="cart-summary" id="cart-summary" style="display:none">
+        <div class="summary-row"><span>Subtotal</span><span class="val" id="sum-subtotal">$0.00</span></div>
+        <div class="summary-row" id="delivery-fee-row"><span>Delivery fee</span><span class="val" id="sum-delivery">$2.99</span></div>
+        <div class="summary-row total"><span>Total</span><span class="val" id="sum-total">$0.00</span></div>
+        <button class="btn-checkout" id="btn-checkout" onclick="openCheckout()">Proceed to Checkout →</button>
+      </div>
+
+      <!-- Checkout Form -->
+      <div class="checkout-wrap" id="checkout-wrap">
+        <h4>📋 Your Details</h4>
+        <div class="cf-group">
+          <label>Full Name</label>
+          <input type="text" id="c-name" placeholder="Your name" />
+        </div>
+        <div class="cf-group">
+          <label>Phone</label>
+          <input type="tel" id="c-phone" placeholder="+1 555 0000" />
+        </div>
+        <div class="cf-group" id="address-group">
+          <label>Delivery Address</label>
+          <input type="text" id="c-address" placeholder="Street address, apt / unit" />
+        </div>
+        <div class="cf-group">
+          <label>Payment</label>
+          <select id="c-payment">
+            <option>💵 Cash on Delivery</option>
+            <option>💳 Card on Delivery</option>
+            <option>📲 Pay Online</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label>Special Instructions</label>
+          <textarea id="c-notes" placeholder="Allergies, extra sauce, no onions…"></textarea>
+        </div>
+        <button class="btn-place-order" onclick="placeOrder()">🎉 Place Order</button>
+        <button style="width:100%;margin-top:8px;padding:10px;border:1.5px solid var(--border);background:transparent;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;" onclick="closeCheckout()">← Back to Cart</button>
+      </div>
+
+      <!-- Order Success -->
+      <div class="order-success" id="order-success">
+        <div class="tick">🎉</div>
+        <h4>Order Sent to WhatsApp!</h4>
+        <p>Your order has been sent to us on WhatsApp. We'll confirm shortly.</p>
+        <div class="order-id" id="order-id-display"></div>
+        <p style="font-size:12.5px">Estimated time: <strong id="eta-text">30–40 min</strong></p>
+        <button class="btn-new-order" onclick="newOrder()">Place Another Order</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Seven Hills Restaurant</span> &nbsp;·&nbsp; 7 Hill Street &nbsp;·&nbsp; 📞 +1 (555) 744-4455 &nbsp;·&nbsp; Open Daily 11AM–10PM<br>
+  <span style="font-size:11px;opacity:0.5;margin-top:4px;display:block;">© 2026 Seven Hills Restaurant</span>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+  // ── Menu Data ─────────────────────────────────────────────
+  const menu = [
+    // Starters
+    { id:1,  cat:'starters',  emoji:'🥗', bg:'#dcfce7', name:'Garden Salad',         desc:'Fresh greens, cherry tomatoes, cucumber, feta & honey mustard dressing.',       price:7.99,  badges:['veg'] },
+    { id:2,  cat:'starters',  emoji:'🍲', bg:'#fef3c7', name:'Soup of the Day',       desc:'Ask your server. Served with a warm bread roll.',                               price:5.99,  badges:['popular'] },
+    { id:3,  cat:'starters',  emoji:'🧆', bg:'#fee2e2', name:'Crispy Falafel',        desc:'Six golden falafel balls with tahini dip and pickled veg.',                      price:8.49,  badges:['veg','popular'] },
+    { id:4,  cat:'starters',  emoji:'🍗', bg:'#fce7f3', name:'Chicken Wings (6 pcs)', desc:'Tossed in buffalo or BBQ sauce. Served with ranch dip.',                        price:10.99, badges:['spicy'] },
+    { id:5,  cat:'starters',  emoji:'🥚', bg:'#e0e7ff', name:'Loaded Potato Skins',   desc:'Crispy skins with cheddar, bacon bits, sour cream & chives.',                    price:9.49,  badges:[] },
+
+    // Mains
+    { id:6,  cat:'mains',     emoji:'🍔', bg:'#fef3c7', name:'Classic Smash Burger',  desc:'Double smash patty, American cheese, pickles, onion & special sauce.',           price:13.99, badges:['popular'] },
+    { id:7,  cat:'mains',     emoji:'🍕', bg:'#fee2e2', name:'Margherita Pizza (10")',  desc:'San Marzano tomato, fresh mozzarella & basil on a hand-stretched base.',        price:12.99, badges:['veg'] },
+    { id:8,  cat:'mains',     emoji:'🌶️', bg:'#fce7f3', name:'Spicy Chicken Wrap',     desc:'Grilled spicy chicken, jalapeños, lettuce, tomato & chipotle mayo.',             price:11.49, badges:['spicy','new'] },
+    { id:9,  cat:'mains',     emoji:'🍝', bg:'#dcfce7', name:'Pasta Arrabbiata',        desc:'Penne in a fiery tomato and garlic sauce with fresh basil.',                    price:10.99, badges:['veg','spicy'] },
+    { id:10, cat:'mains',     emoji:'🥩', bg:'#e0e7ff', name:'Grilled Chicken Plate',  desc:'Marinated grilled chicken breast with rice, salad & garlic sauce.',              price:14.99, badges:['popular'] },
+    { id:11, cat:'mains',     emoji:'🐟', bg:'#dbeafe', name:'Fish & Chips',            desc:'Beer-battered cod fillet, hand-cut chips, mushy peas & tartare sauce.',         price:13.49, badges:[] },
+
+    // Sides
+    { id:12, cat:'sides',     emoji:'🍟', bg:'#fef3c7', name:'Seasoned Fries',          desc:'Crispy golden fries with house seasoning & ketchup.',                            price:3.99,  badges:['popular','veg'] },
+    { id:13, cat:'sides',     emoji:'🧀', bg:'#fee2e2', name:'Mac & Cheese',             desc:'Creamy four-cheese macaroni, baked with a golden breadcrumb top.',              price:5.49,  badges:['veg'] },
+    { id:14, cat:'sides',     emoji:'🥦', bg:'#dcfce7', name:'Steamed Veggies',          desc:'Seasonal vegetables lightly seasoned with herbs and olive oil.',                price:4.49,  badges:['veg'] },
+    { id:15, cat:'sides',     emoji:'🍞', bg:'#fce7f3', name:'Garlic Bread (4 pcs)',     desc:'Toasted sourdough with herb butter and roasted garlic.',                        price:4.99,  badges:['veg','popular'] },
+
+    // Desserts
+    { id:16, cat:'desserts',  emoji:'🍫', bg:'#fee2e2', name:'Choco Lava Cake',          desc:'Warm dark chocolate cake with a gooey molten centre & vanilla ice cream.',      price:6.99,  badges:['popular'] },
+    { id:17, cat:'desserts',  emoji:'🍦', bg:'#dbeafe', name:'Ice Cream (2 scoops)',      desc:'Choose from vanilla, chocolate or strawberry. With wafer & sauce.',             price:4.99,  badges:['veg'] },
+    { id:18, cat:'desserts',  emoji:'🍮', bg:'#fef3c7', name:'Crème Brûlée',             desc:'Classic vanilla custard with a caramelised sugar crust.',                       price:6.49,  badges:[] },
+
+    // Drinks
+    { id:19, cat:'drinks',    emoji:'🥤', bg:'#dcfce7', name:'Soft Drink (330ml)',        desc:'Coke, Sprite, Fanta or Lemonade.',                                              price:2.49,  badges:[] },
+    { id:20, cat:'drinks',    emoji:'🧃', bg:'#fef3c7', name:'Fresh Juice',               desc:'Orange, apple or mango. Freshly squeezed.',                                    price:3.99,  badges:['veg','popular'] },
+    { id:21, cat:'drinks',    emoji:'☕', bg:'#fce7f3', name:'Hot Coffee / Tea',           desc:'Americano, latte, cappuccino or a classic English tea.',                       price:3.49,  badges:[] },
+    { id:22, cat:'drinks',    emoji:'🧋', bg:'#e0e7ff', name:'Milkshake',                 desc:'Thick chocolate, strawberry or vanilla milkshake. 400ml.',                     price:4.99,  badges:['popular','new'] },
+  ];
+
+  const badgeLabel = { popular:'Popular', veg:'Veg', spicy:'🌶 Spicy', new:'New' };
+  const badgeClass = { popular:'badge-popular', veg:'badge-veg', spicy:'badge-spicy', new:'badge-new' };
+
+  // ── State ─────────────────────────────────────────────────
+  let cart = {};
+  let orderType = 'delivery';
+  const DELIVERY_FEE = 2.99;
+
+  // ── Render Menu ───────────────────────────────────────────
+  function renderMenu() {
+    const categories = [
+      { key:'starters', label:'🥗 Starters' },
+      { key:'mains',    label:'🍽️ Main Course' },
+      { key:'sides',    label:'🍟 Sides' },
+      { key:'desserts', label:'🍮 Desserts' },
+      { key:'drinks',   label:'🥤 Drinks' },
+    ];
+    document.getElementById('menu-sections').innerHTML = categories.map(c => `
+      <div class="cat-section" id="cat-${c.key}" data-cat="${c.key}">
+        <div class="cat-title">${c.label}</div>
+        <div class="items-list">
+          ${menu.filter(i => i.cat === c.key).map(item => itemHTML(item)).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  function itemHTML(item) {
+    const badges = item.badges.map(b =>
+      `<span class="item-badge ${badgeClass[b]}">${badgeLabel[b]}</span>`).join('');
+    const inCart = cart[item.id]?.qty || 0;
+    const ctrl = inCart === 0
+      ? `<button class="add-btn" onclick="addItem(${item.id})" id="add-${item.id}">+</button>`
+      : `<div class="qty-control" id="add-${item.id}">
+           <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+           <span class="qty-num">${inCart}</span>
+           <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+         </div>`;
+    return `
+      <div class="item-card" id="item-${item.id}">
+        <div class="item-emoji" style="background:${item.bg}">${item.emoji}</div>
+        <div class="item-info">
+          <div class="item-name">${item.name}</div>
+          <div class="item-desc">${item.desc}</div>
+          <div class="item-meta">
+            <span class="item-price">$${item.price.toFixed(2)}</span>
+            ${badges}
+          </div>
+        </div>
+        ${ctrl}
+      </div>`;
+  }
+
+  function refreshItemControl(item) {
+    const inCart = cart[item.id]?.qty || 0;
+    const el = document.getElementById('add-' + item.id);
+    if (!el) return;
+    if (inCart === 0) {
+      el.outerHTML = `<button class="add-btn" onclick="addItem(${item.id})" id="add-${item.id}">+</button>`;
+    } else {
+      el.outerHTML = `<div class="qty-control" id="add-${item.id}">
+        <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+        <span class="qty-num">${inCart}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+      </div>`;
+    }
+  }
+
+  // ── Cart Logic ────────────────────────────────────────────
+  function addItem(id) {
+    const item = menu.find(i => i.id === id);
+    if (!item) return;
+    if (!cart[id]) cart[id] = { item, qty: 0 };
+    cart[id].qty++;
+    refreshItemControl(item);
+    renderCart();
+    toast(`${item.emoji} ${item.name} added to cart`);
+  }
+
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id].qty += delta;
+    if (cart[id].qty <= 0) delete cart[id];
+    refreshItemControl(menu.find(i => i.id === id));
+    renderCart();
+  }
+
+  function renderCart() {
+    const entries = Object.values(cart);
+    const count   = entries.reduce((s, e) => s + e.qty, 0);
+    const subtotal = entries.reduce((s, e) => s + e.item.price * e.qty, 0);
+    const delivery = orderType === 'delivery' ? DELIVERY_FEE : 0;
+    const total    = subtotal + delivery;
+
+    document.getElementById('cart-count').textContent = count;
+    document.getElementById('cart-empty').style.display   = count ? 'none'  : 'block';
+    document.getElementById('cart-items').style.display   = count ? 'block' : 'none';
+    document.getElementById('cart-summary').style.display = count ? 'block' : 'none';
+
+    document.getElementById('cart-items').innerHTML = entries.map(e => `
+      <div class="cart-item">
+        <span class="ci-emoji">${e.item.emoji}</span>
+        <div class="ci-info">
+          <div class="ci-name">${e.item.name}</div>
+          <div class="ci-price">$${(e.item.price * e.qty).toFixed(2)}</div>
+        </div>
+        <div class="ci-qty">
+          <button class="ci-qty-btn" onclick="changeQty(${e.item.id},-1)">−</button>
+          <span class="ci-qty-num">${e.qty}</span>
+          <button class="ci-qty-btn" onclick="changeQty(${e.item.id},1)">+</button>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('sum-subtotal').textContent  = `$${subtotal.toFixed(2)}`;
+    document.getElementById('sum-delivery').textContent  = delivery ? `$${delivery.toFixed(2)}` : 'Free';
+    document.getElementById('sum-total').textContent     = `$${total.toFixed(2)}`;
+    document.getElementById('delivery-fee-row').style.display = orderType === 'delivery' ? 'flex' : 'none';
+  }
+
+  // ── Order Type ────────────────────────────────────────────
+  function setOrderType(type) {
+    orderType = type;
+    document.getElementById('btn-delivery').classList.toggle('active', type === 'delivery');
+    document.getElementById('btn-pickup').classList.toggle('active', type === 'pickup');
+    document.getElementById('cart-type-label').textContent = type === 'delivery' ? '🛵 Delivery' : '🏃 Pickup';
+    document.getElementById('address-group').style.display = type === 'delivery' ? 'block' : 'none';
+    renderCart();
+  }
+
+  // ── Category Filter ───────────────────────────────────────
+  function filterCat(cat, btn) {
+    document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.cat-section').forEach(s => {
+      s.classList.toggle('hidden', cat !== 'all' && s.dataset.cat !== cat);
+    });
+  }
+
+  // ── Checkout ──────────────────────────────────────────────
+  function openCheckout() {
+    const entries = Object.values(cart);
+    if (!entries.length) { toast('Your cart is empty.'); return; }
+    document.getElementById('cart-summary').style.display  = 'none';
+    document.getElementById('cart-items').style.display    = 'none';
+    document.getElementById('cart-empty').style.display    = 'none';
+    document.getElementById('checkout-wrap').style.display = 'block';
+  }
+
+  function closeCheckout() {
+    document.getElementById('checkout-wrap').style.display = 'none';
+    renderCart();
+  }
+
+  // ── CHANGE THIS to your WhatsApp number (digits only, with country code) ──
+  const WHATSAPP_NUMBER = '919876543210'; // e.g. 919876543210 for +91 98765 43210
+
+  function placeOrder() {
+    const name    = document.getElementById('c-name').value.trim();
+    const phone   = document.getElementById('c-phone').value.trim();
+    const address = document.getElementById('c-address').value.trim();
+    const payment = document.getElementById('c-payment').value;
+    const notes   = document.getElementById('c-notes').value.trim();
+    if (!name)  { toast('Please enter your name.'); return; }
+    if (!phone) { toast('Please enter your phone number.'); return; }
+    if (orderType === 'delivery' && !address) { toast('Please enter your delivery address.'); return; }
+
+    const entries  = Object.values(cart);
+    const subtotal = entries.reduce((s, e) => s + e.item.price * e.qty, 0);
+    const delivery = orderType === 'delivery' ? DELIVERY_FEE : 0;
+    const total    = subtotal + delivery;
+    const orderId  = 'SH-' + Math.floor(1000 + Math.random() * 9000);
+
+    // Build WhatsApp message
+    const itemLines = entries.map(e =>
+      `  • ${e.item.name} x${e.qty}  –  $${(e.item.price * e.qty).toFixed(2)}`
+    ).join('\n');
+
+    const typeLine = orderType === 'delivery'
+      ? `🛵 *Delivery to:* ${address}`
+      : `🏃 *Pickup* from restaurant`;
+
+    const msg = [
+      `🛒 *New Order – Seven Hills Restaurant*`,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `🔖 Order ID: *${orderId}*`,
+      ``,
+      `👤 *Customer*`,
+      `  Name:  ${name}`,
+      `  Phone: ${phone}`,
+      `  ${typeLine}`,
+      ``,
+      `🍽️ *Items Ordered*`,
+      itemLines,
+      ``,
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `Subtotal:  $${subtotal.toFixed(2)}`,
+      delivery ? `Delivery:  $${delivery.toFixed(2)}` : `Delivery:  Free (Pickup)`,
+      `*Total:    $${total.toFixed(2)}*`,
+      `💳 Payment: ${payment}`,
+      notes ? `\n📝 Notes: ${notes}` : '',
+      `━━━━━━━━━━━━━━━━━━━━`,
+      `_Sent from Seven Hills online order page_`,
+    ].filter(l => l !== null).join('\n');
+
+    const waURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(waURL, '_blank');
+
+    // Show confirmation
+    document.getElementById('order-id-display').textContent = orderId;
+    document.getElementById('eta-text').textContent = orderType === 'delivery' ? '30–45 min' : '15–20 min';
+    document.getElementById('checkout-wrap').style.display = 'none';
+    document.getElementById('cart-items').style.display    = 'none';
+    document.getElementById('cart-summary').style.display  = 'none';
+    document.getElementById('cart-empty').style.display    = 'none';
+    document.getElementById('order-success').style.display = 'block';
+    document.getElementById('cart-count').textContent = '0';
+  }
+
+  function newOrder() {
+    cart = {};
+    document.getElementById('order-success').style.display = 'none';
+    document.getElementById('c-name').value    = '';
+    document.getElementById('c-phone').value   = '';
+    document.getElementById('c-address').value = '';
+    document.getElementById('c-notes').value   = '';
+    renderMenu();
+    renderCart();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function scrollToCart() {
+    document.getElementById('cart-col').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── Toast ─────────────────────────────────────────────────
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'flex';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2500);
+  }
+
+  // ── Init ──────────────────────────────────────────────────
+  renderMenu();
+  renderCart();
+</script>
+</body>
+</html>

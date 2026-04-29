@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speciality — Aiden Hospital</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --maroon: #6d0000;
+      --maroon-dark: #4a0000;
+      --border: #e2e8f0;
+      --bg: #f7f8fc;
+      --text: #1a202c;
+      --text-light: #718096;
+      --white: #ffffff;
+      --radius: 12px;
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); }
+
+    /* NAV */
+    nav {
+      background:var(--maroon);
+      padding:0 48px; height:64px;
+      display:flex; align-items:center; justify-content:space-between;
+      position:sticky; top:0; z-index:100;
+      box-shadow:0 2px 16px rgba(0,0,0,0.25);
+    }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo .icon { width:38px;height:38px;background:rgba(255,255,255,0.15);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px; }
+    .nav-logo .name { font-size:18px;font-weight:900;color:#fff;display:block; }
+    .nav-logo .tag  { font-size:9px;color:#fca5a5;letter-spacing:0.7px;font-style:italic; }
+    .nav-right { display:flex;align-items:center;gap:10px; }
+    .nav-link  { color:rgba(255,255,255,0.85);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 14px;border-radius:7px;transition:background 0.15s; }
+    .nav-link:hover { background:rgba(255,255,255,0.12);color:#fff; }
+    .nav-back  { display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.85);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:7px;border:1.5px solid rgba(255,255,255,0.3);transition:all 0.15s; }
+    .nav-back:hover { background:rgba(255,255,255,0.1);color:#fff; }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      background:#fff; border-bottom:1px solid var(--border);
+      padding:12px 48px;
+      display:flex; align-items:center; gap:8px;
+      font-size:13px; color:var(--text-light);
+    }
+    .breadcrumb a { color:var(--maroon);text-decoration:none;font-weight:600; }
+    .breadcrumb a:hover { text-decoration:underline; }
+    .breadcrumb span { color:var(--border); }
+
+    /* HERO BANNER */
+    .spec-hero {
+      background:linear-gradient(135deg, var(--maroon-dark), var(--maroon), #9b1b1b);
+      color:#fff; padding:52px 48px;
+      display:flex; align-items:center; gap:40px;
+      position:relative; overflow:hidden;
+    }
+    .spec-hero::before {
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(circle at 80% 50%,rgba(255,255,255,0.06),transparent 60%);
+    }
+    .hero-icon-box {
+      width:110px; height:110px; flex-shrink:0;
+      background:rgba(255,255,255,0.12);
+      border:3px solid rgba(255,255,255,0.2);
+      border-radius:24px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:54px; position:relative; z-index:1;
+    }
+    .hero-text { position:relative;z-index:1; }
+    .hero-text h1 { font-size:36px;font-weight:900;margin-bottom:8px; }
+    .hero-text p  { font-size:15px;color:rgba(255,255,255,0.75);line-height:1.7;max-width:600px;margin-bottom:20px; }
+    .hero-pills { display:flex;gap:10px;flex-wrap:wrap; }
+    .hero-pill {
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.2);
+      color:#fff; padding:5px 14px;
+      border-radius:999px; font-size:12.5px; font-weight:600;
+    }
+    .hero-stats-row {
+      display:flex; gap:0; margin-left:auto; flex-shrink:0;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:16px; overflow:hidden;
+      position:relative; z-index:1;
+    }
+    .hero-stat {
+      padding:20px 28px; text-align:center;
+      border-right:1px solid rgba(255,255,255,0.12);
+    }
+    .hero-stat:last-child { border-right:none; }
+    .hero-stat .n { font-size:26px;font-weight:900;display:block; }
+    .hero-stat .l { font-size:11px;color:rgba(255,255,255,0.65);margin-top:3px; }
+
+    /* MAIN LAYOUT */
+    .main { max-width:1200px;margin:0 auto;padding:48px; display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start; }
+
+    /* LEFT COLUMN */
+    .section-card { background:#fff;border-radius:16px;border:1.5px solid var(--border);margin-bottom:24px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+    .sc-head { padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px; }
+    .sc-head h2 { font-size:16px;font-weight:800; }
+    .sc-head .tag { margin-left:auto;background:#fef2f2;color:var(--maroon);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px; }
+    .sc-body { padding:24px; }
+
+    /* Conditions grid */
+    .conditions-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:10px; }
+    .cond-item {
+      display:flex;align-items:flex-start;gap:10px;
+      padding:13px 14px;background:var(--bg);border-radius:10px;
+      border:1.5px solid transparent; transition:all 0.15s; cursor:default;
+    }
+    .cond-item:hover { border-color:#fca5a5;background:#fff1f1; }
+    .cond-dot { width:10px;height:10px;border-radius:50%;background:var(--maroon);flex-shrink:0;margin-top:4px; }
+    .cond-name { font-size:13.5px;font-weight:700;margin-bottom:2px; }
+    .cond-desc { font-size:12px;color:var(--text-light); }
+
+    /* Treatments */
+    .treatment-list { display:flex;flex-direction:column;gap:10px; }
+    .treatment-item {
+      display:flex;align-items:center;gap:14px;
+      padding:14px 16px;background:var(--bg);border-radius:10px;
+      border-left:4px solid var(--maroon);
+    }
+    .treatment-icon { font-size:22px;flex-shrink:0; }
+    .treatment-name { font-size:13.5px;font-weight:700; }
+    .treatment-desc { font-size:12px;color:var(--text-light);margin-top:2px; }
+
+    /* Symptoms */
+    .symptoms-wrap { display:flex;flex-wrap:wrap;gap:8px; }
+    .sym-pill {
+      display:flex;align-items:center;gap:6px;
+      background:var(--bg);border:1.5px solid var(--border);
+      border-radius:999px;padding:6px 14px;
+      font-size:13px;font-weight:600;transition:all 0.15s;
+    }
+    .sym-pill:hover { border-color:var(--maroon);background:#fff1f1;color:var(--maroon); }
+
+    /* Prevention tips */
+    .tips-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:12px; }
+    .tip-card {
+      background:var(--bg);border-radius:12px;padding:16px;
+      display:flex;align-items:flex-start;gap:12px;
+      border:1.5px solid transparent;transition:border-color 0.15s;
+    }
+    .tip-card:hover { border-color:#fca5a5; }
+    .tip-icon { font-size:24px;flex-shrink:0; }
+    .tip-title { font-size:13.5px;font-weight:700;margin-bottom:3px; }
+    .tip-desc  { font-size:12px;color:var(--text-light);line-height:1.5; }
+
+    /* RIGHT SIDEBAR */
+    .sidebar-card { background:#fff;border-radius:16px;border:1.5px solid var(--border);margin-bottom:20px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+    .sb-head { padding:14px 18px;border-bottom:1px solid var(--border); }
+    .sb-head h3 { font-size:14px;font-weight:800; }
+    .sb-body { padding:16px 18px; }
+
+    /* Doctor cards in sidebar */
+    .sb-doc {
+      display:flex;align-items:center;gap:12px;
+      padding:11px 12px;background:var(--bg);border-radius:10px;
+      margin-bottom:10px;border:1.5px solid transparent;
+      transition:all 0.15s;cursor:pointer;
+    }
+    .sb-doc:last-child { margin-bottom:0; }
+    .sb-doc:hover { border-color:var(--maroon);background:#fff1f1; }
+    .sb-doc .av  { font-size:26px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+    .sb-doc .dname { font-size:13px;font-weight:700; }
+    .sb-doc .dspec { font-size:11.5px;color:var(--maroon);font-weight:600;margin-top:1px; }
+    .sb-doc .dexp  { font-size:11px;color:var(--text-light);margin-top:2px; }
+
+    .btn-book-side {
+      width:100%;padding:11px;
+      background:var(--maroon);color:#fff;
+      border:none;border-radius:10px;
+      font-size:13.5px;font-weight:700;
+      cursor:pointer;transition:background 0.15s;
+      margin-top:4px;
+    }
+    .btn-book-side:hover { background:var(--maroon-dark); }
+
+    /* Quick info */
+    .info-row { display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border); }
+    .info-row:last-child { border-bottom:none;padding-bottom:0; }
+    .info-row .ico { font-size:18px;flex-shrink:0; }
+    .info-row .lbl { font-size:11px;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.3px; }
+    .info-row .val { font-size:13.5px;font-weight:700;margin-top:1px; }
+
+    /* Speciality switcher */
+    .spec-switcher { display:flex;flex-direction:column;gap:6px; }
+    .spec-switch-btn {
+      display:flex;align-items:center;gap:10px;
+      padding:10px 12px;border-radius:9px;
+      border:1.5px solid var(--border);
+      background:#fff;cursor:pointer;
+      font-size:13px;font-weight:600;
+      text-decoration:none;color:var(--text);
+      transition:all 0.15s;
+    }
+    .spec-switch-btn:hover,.spec-switch-btn.active {
+      border-color:var(--maroon);background:#fff1f1;color:var(--maroon);
+    }
+    .spec-switch-btn .em { font-size:18px; }
+
+    /* Modal */
+    .overlay { position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:center;justify-content:center;padding:20px; }
+    .overlay.open { display:flex; }
+    .modal { background:#fff;border-radius:16px;width:100%;max-width:460px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,0.25);animation:popIn 0.2s ease; }
+    @keyframes popIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+    .modal-head { background:var(--maroon);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between; }
+    .modal-head h3 { font-size:16px;font-weight:800; }
+    .modal-head .close { background:none;border:none;color:rgba(255,255,255,0.8);font-size:22px;cursor:pointer;line-height:1; }
+    .modal-body { padding:22px; }
+    .modal-foot { padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px; }
+    .btn-cancel  { background:transparent;border:1.5px solid var(--border);color:var(--text-light);padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer; }
+    .btn-confirm { background:var(--maroon);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer; }
+    .btn-confirm:hover { background:var(--maroon-dark); }
+    .form-group { margin-bottom:14px; }
+    .form-group label { display:block;font-size:11.5px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:5px; }
+    .form-group input,.form-group select { width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:13.5px;color:var(--text);background:var(--bg);outline:none;transition:border-color 0.15s; }
+    .form-group input:focus,.form-group select:focus { border-color:var(--maroon); }
+    .form-row-2 { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .doc-banner-modal { display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:18px; }
+    .doc-banner-modal .av { font-size:28px; }
+    .doc-banner-modal .dn { font-size:14px;font-weight:700; }
+    .doc-banner-modal .ds { font-size:12px;color:var(--maroon);font-weight:600;margin-top:2px; }
+    .success-wrap { display:none;text-align:center;padding:10px 0 6px; }
+    .success-wrap .tick { font-size:50px;margin-bottom:12px; }
+    .success-wrap h4 { font-size:19px;font-weight:800;margin-bottom:8px; }
+    .success-wrap p  { font-size:13.5px;color:var(--text-light);line-height:1.6; }
+
+    /* Toast */
+    #toast { position:fixed;bottom:24px;right:24px;background:#1a202c;color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;display:none;align-items:center;gap:8px;z-index:999;border-left:4px solid #16a34a;box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+
+    /* Footer */
+    footer { background:var(--maroon-dark);color:rgba(255,255,255,0.6);text-align:center;padding:20px 48px;font-size:13px;display:flex;justify-content:space-between;align-items:center;margin-top:0; }
+    footer a { color:#fca5a5;text-decoration:none;font-weight:600; }
+
+    @media(max-width:900px) {
+      .main { grid-template-columns:1fr;padding:24px; }
+      .spec-hero { flex-direction:column;align-items:flex-start;padding:36px 24px; }
+      .hero-stats-row { margin-left:0; }
+      .breadcrumb { padding:12px 24px; }
+      nav { padding:0 20px; }
+    }
+    @media(max-width:600px) {
+      .conditions-grid,.tips-grid { grid-template-columns:1fr; }
+      .form-row-2 { grid-template-columns:1fr; }
+      .hero-stats-row { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="landing.html">
+    <div class="icon">🏥</div>
+    <div>
+      <span class="name">Aiden Hospital</span>
+      <span class="tag">✦ TRUST LEADS TO BETTER HEALTH ✦</span>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a href="landing.html"             class="nav-link">Home</a>
+    <a href="landing.html#book-section" class="nav-link">Appointments</a>
+    <a href="INDEX.HTML"               class="nav-link">Admin</a>
+    <a href="landing.html"             class="nav-back">← Back</a>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="landing.html">Home</a>
+  <span>›</span>
+  <a href="landing.html#specialities-section">Specialities</a>
+  <span>›</span>
+  <span id="bc-name" style="color:var(--text);font-weight:600"></span>
+</div>
+
+<!-- HERO -->
+<div class="spec-hero" id="spec-hero">
+  <div class="hero-icon-box" id="hero-icon"></div>
+  <div class="hero-text">
+    <h1 id="hero-title"></h1>
+    <p  id="hero-desc"></p>
+    <div class="hero-pills" id="hero-pills"></div>
+  </div>
+  <div class="hero-stats-row" id="hero-stats"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT -->
+  <div class="left-col">
+
+    <!-- Conditions -->
+    <div class="section-card">
+      <div class="sc-head">
+        <span style="font-size:20px" id="sc-icon-1"></span>
+        <h2>Conditions We Treat</h2>
+        <span class="tag" id="cond-count"></span>
+      </div>
+      <div class="sc-body">
+        <div class="conditions-grid" id="conditions-grid"></div>
+      </div>
+    </div>
+
+    <!-- Treatments -->
+    <div class="section-card">
+      <div class="sc-head">
+        <span style="font-size:20px">🔬</span>
+        <h2>Treatments & Procedures</h2>
+      </div>
+      <div class="sc-body">
+        <div class="treatment-list" id="treatment-list"></div>
+      </div>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="section-card">
+      <div class="sc-head">
+        <span style="font-size:20px">⚠️</span>
+        <h2>Common Symptoms to Watch</h2>
+      </div>
+      <div class="sc-body">
+        <div class="symptoms-wrap" id="symptoms-wrap"></div>
+      </div>
+    </div>
+
+    <!-- Prevention -->
+    <div class="section-card">
+      <div class="sc-head">
+        <span style="font-size:20px">🛡️</span>
+        <h2>Prevention & Lifestyle Tips</h2>
+      </div>
+      <div class="sc-body">
+        <div class="tips-grid" id="tips-grid"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div class="right-col">
+
+    <!-- Doctors -->
+    <div class="sidebar-card">
+      <div class="sb-head"><h3>👨‍⚕️ Our Specialists</h3></div>
+      <div class="sb-body">
+        <div id="sb-doctors"></div>
+        <button class="btn-book-side" onclick="openBookModal()">📅 Book Appointment</button>
+      </div>
+    </div>
+
+    <!-- Quick Info -->
+    <div class="sidebar-card">
+      <div class="sb-head"><h3>ℹ️ Department Info</h3></div>
+      <div class="sb-body" id="sb-info"></div>
+    </div>
+
+    <!-- Other Specialities -->
+    <div class="sidebar-card">
+      <div class="sb-head"><h3>🏥 Other Specialities</h3></div>
+      <div class="sb-body">
+        <div class="spec-switcher" id="spec-switcher"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Aiden Hospital. All rights reserved.</span>
+  <a href="INDEX.HTML">⚙️ Admin Panel →</a>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="booking-overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📅 Book Appointment</h3>
+      <button class="close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="doc-banner-modal" id="modal-doc-banner"></div>
+      <div id="modal-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="m-name" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" id="m-phone" placeholder="+1 555 0000" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="m-date" />
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" id="m-time" />
+          </div>
+        </div>
+      </div>
+      <div class="success-wrap" id="modal-success">
+        <div class="tick">✅</div>
+        <h4>Appointment Confirmed!</h4>
+        <p>Our team will call you within 2 hours to confirm your slot at Aiden Hospital.</p>
+      </div>
+    </div>
+    <div class="modal-foot" id="modal-foot">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-confirm" onclick="confirmModal()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✅ &nbsp;<span id="toast-msg"></span></div>
+
+<script>
+  // ── Full speciality data ──────────────────────────
+  const allSpecialities = {
+    cardiology: {
+      icon:'❤️', name:'Cardiology', color:'#fee2e2',
+      desc:'Our Cardiology department provides comprehensive diagnosis and treatment for all heart and cardiovascular conditions using the latest technology and experienced specialists.',
+      pills:['Heart Disease','Vascular Care','ECG & Echo','Cardiac Surgery'],
+      stats:{ patients:'1.2K+', success:'96%', doctors:'4', beds:'20' },
+      conditions:[
+        { name:'Heart Attack',          desc:'Blocked coronary artery cutting blood supply to the heart' },
+        { name:'Arrhythmia',            desc:'Irregular heartbeat — too fast, too slow or erratic' },
+        { name:'Heart Failure',         desc:'Heart unable to pump sufficient blood to the body' },
+        { name:'Hypertension',          desc:'High blood pressure causing strain on the heart' },
+        { name:'Coronary Artery Disease',desc:'Narrowing of arteries supplying the heart muscle' },
+        { name:'Valve Disorders',       desc:'Damaged or diseased heart valves affecting blood flow' },
+        { name:'Cardiomyopathy',        desc:'Disease of the heart muscle making it harder to pump' },
+        { name:'Pericarditis',          desc:'Inflammation of the sac surrounding the heart' },
+      ],
+      treatments:[
+        { icon:'💉', name:'Angioplasty & Stenting',   desc:'Opens blocked arteries using a balloon and metal stent' },
+        { icon:'🔬', name:'Echocardiography',          desc:'Ultrasound imaging to evaluate heart structure and function' },
+        { icon:'⚡', name:'Cardiac Ablation',          desc:'Destroys abnormal electrical pathways causing arrhythmia' },
+        { icon:'🩺', name:'Bypass Surgery (CABG)',     desc:'Creates new routes for blood flow around blocked arteries' },
+        { icon:'🔋', name:'Pacemaker Implantation',   desc:'Device implanted to regulate the heart\'s electrical activity' },
+      ],
+      symptoms:['Chest Pain 💢','Shortness of Breath 😮‍💨','Irregular Heartbeat 💓','Fatigue 😴','Swollen Legs 🦵','Dizziness 😵','Cold Sweats 🥶','Nausea 🤢'],
+      tips:[
+        { icon:'🥗', title:'Heart-Healthy Diet',    desc:'Eat more fruits, vegetables and whole grains. Cut salt and saturated fats.' },
+        { icon:'🚶', title:'Regular Exercise',       desc:'30 minutes of cardio 5 days a week significantly reduces heart risk.' },
+        { icon:'🚭', title:'No Smoking',             desc:'Smoking doubles the risk of heart attack. Quitting reverses damage over time.' },
+        { icon:'🧘', title:'Manage Stress',          desc:'Chronic stress raises blood pressure. Practice mindfulness and relaxation.' },
+      ],
+      doctors:['Dr. James Wilson'],
+      info:{ location:'Block B, 2nd Floor', hours:'Mon–Fri: 8AM–6PM', emergency:'24/7 Available', phone:'555-3001' },
+    },
+    neurology: {
+      icon:'🧠', name:'Neurology', color:'#ede9fe',
+      desc:'Our Neurology department specialises in diagnosing and treating disorders of the brain, spinal cord, nerves and muscles with advanced imaging and expert neurologists.',
+      pills:['Brain Disorders','Spine Care','MRI & CT Scan','Neuro Surgery'],
+      stats:{ patients:'980+', success:'93%', doctors:'3', beds:'15' },
+      conditions:[
+        { name:'Stroke',               desc:'Blocked or burst blood vessel in the brain' },
+        { name:'Epilepsy',             desc:'Recurring seizures due to abnormal brain activity' },
+        { name:'Migraine',             desc:'Severe recurring headaches often with nausea and sensitivity' },
+        { name:'Parkinson\'s Disease', desc:'Progressive disorder affecting movement and coordination' },
+        { name:'Multiple Sclerosis',   desc:'Immune system attacks the protective covering of nerves' },
+        { name:'Dementia',             desc:'Progressive decline in memory and cognitive functions' },
+        { name:'Neuropathy',           desc:'Damage to peripheral nerves causing pain and weakness' },
+        { name:'Brain Tumour',         desc:'Abnormal growth of cells in the brain or skull' },
+      ],
+      treatments:[
+        { icon:'🔬', name:'MRI & CT Scanning',       desc:'Advanced imaging to detect brain and spinal abnormalities' },
+        { icon:'⚡', name:'Electroencephalogram (EEG)',desc:'Records brain electrical activity to detect epilepsy' },
+        { icon:'💉', name:'Thrombolytic Therapy',     desc:'Clot-dissolving medication for ischemic stroke' },
+        { icon:'🩺', name:'Deep Brain Stimulation',   desc:'Implanted device that reduces Parkinson\'s tremors' },
+        { icon:'🔧', name:'Spinal Decompression',     desc:'Surgical relief of pressure on the spinal cord or nerves' },
+      ],
+      symptoms:['Severe Headache 🤕','Memory Loss 🧩','Numbness 🦾','Vision Problems 👁️','Difficulty Speaking 🗣️','Tremors 🤝','Seizures ⚡','Loss of Balance 🚶'],
+      tips:[
+        { icon:'🧩', title:'Keep Your Brain Active',  desc:'Puzzles, reading and learning new skills stimulate neural connections.' },
+        { icon:'😴', title:'Prioritise Sleep',         desc:'Poor sleep increases the risk of neurological disease. Aim for 7–9 hours.' },
+        { icon:'🥦', title:'Eat Brain Foods',          desc:'Omega-3 fatty acids, blueberries and leafy greens support brain health.' },
+        { icon:'🏃', title:'Stay Active',              desc:'Regular exercise improves blood flow to the brain and reduces stroke risk.' },
+      ],
+      doctors:['Dr. Emily Clarke'],
+      info:{ location:'Block A, 3rd Floor', hours:'Mon–Sat: 8AM–5PM', emergency:'24/7 Available', phone:'555-3002' },
+    },
+    orthopedics: {
+      icon:'🦴', name:'Orthopedics', color:'#dbeafe',
+      desc:'Our Orthopedics department treats all bone, joint and muscular conditions — from sports injuries and fractures to complex spinal surgeries and joint replacements.',
+      pills:['Bone & Joint Care','Sports Injuries','Joint Replacement','Spine Surgery'],
+      stats:{ patients:'1.5K+', success:'97%', doctors:'5', beds:'25' },
+      conditions:[
+        { name:'Fractures',            desc:'Broken bones from trauma or stress injuries' },
+        { name:'Arthritis',            desc:'Joint inflammation causing pain, stiffness and swelling' },
+        { name:'Spine Disorders',      desc:'Disc herniation, stenosis and spinal deformities' },
+        { name:'Ligament Tears',       desc:'Torn ligaments from sports or accidents (ACL, MCL)' },
+        { name:'Joint Replacement',    desc:'Worn out knee or hip joints requiring surgical replacement' },
+        { name:'Scoliosis',            desc:'Abnormal lateral curvature of the spine' },
+        { name:'Osteoporosis',         desc:'Decreased bone density leading to fragile bones' },
+        { name:'Tendinitis',           desc:'Inflammation of tendons due to overuse or injury' },
+      ],
+      treatments:[
+        { icon:'🔩', name:'Joint Replacement Surgery', desc:'Total knee or hip replacement for severe arthritis' },
+        { icon:'🩻', name:'X-Ray & MRI Imaging',       desc:'Precise imaging for accurate fracture and injury diagnosis' },
+        { icon:'💪', name:'Physiotherapy',              desc:'Tailored exercise programmes for recovery and strength' },
+        { icon:'🔬', name:'Arthroscopy',                desc:'Minimally invasive camera surgery inside joints' },
+        { icon:'🪛', name:'Spinal Fusion',              desc:'Permanently joins two or more vertebrae to stabilise the spine' },
+      ],
+      symptoms:['Joint Pain 😣','Swelling 🦵','Limited Movement 🚶','Back Pain 🔙','Bone Tenderness 🦴','Muscle Weakness 💪','Stiffness 🤸','Visible Deformity 🦾'],
+      tips:[
+        { icon:'🏋️', title:'Strengthen Muscles',       desc:'Strong muscles protect joints and reduce injury risk significantly.' },
+        { icon:'🥛', title:'Calcium & Vitamin D',       desc:'Essential for bone density. Include dairy, fish and sunlight in your routine.' },
+        { icon:'⚖️', title:'Maintain Healthy Weight',  desc:'Every extra kilo puts 4x pressure on the knees. Keep BMI in check.' },
+        { icon:'🧘', title:'Stretch Daily',             desc:'Regular stretching improves flexibility and prevents joint stiffness.' },
+      ],
+      doctors:['Dr. Robert Chen'],
+      info:{ location:'Block C, 1st Floor', hours:'Mon–Fri: 8AM–7PM', emergency:'24/7 Available', phone:'555-3003' },
+    },
+    pediatrics: {
+      icon:'👶', name:'Pediatrics', color:'#dcfce7',
+      desc:'Our Pediatrics department provides specialised medical care for newborns, infants, children and adolescents in a child-friendly and compassionate environment.',
+      pills:['Newborn Care','Child Nutrition','Vaccinations','Growth Monitoring'],
+      stats:{ patients:'2.3K+', success:'98%', doctors:'4', beds:'30' },
+      conditions:[
+        { name:'Fever & Infections',   desc:'Viral and bacterial infections common in children' },
+        { name:'Asthma',               desc:'Chronic airway inflammation causing breathing difficulty' },
+        { name:'Malnutrition',         desc:'Inadequate nutrient intake affecting growth and development' },
+        { name:'Growth Disorders',     desc:'Abnormal height or weight gain patterns in children' },
+        { name:'Childhood Diabetes',   desc:'Type 1 or Type 2 diabetes diagnosed in children' },
+        { name:'Vaccinations',         desc:'Immunisation against measles, polio, hepatitis and more' },
+        { name:'ADHD',                 desc:'Attention deficit hyperactivity disorder in school-age children' },
+        { name:'Neonatal Care',        desc:'Specialised care for premature and critically ill newborns' },
+      ],
+      treatments:[
+        { icon:'💉', name:'Vaccination Programmes',    desc:'Complete immunisation schedule from birth to adolescence' },
+        { icon:'🍼', name:'Neonatal Intensive Care',   desc:'Specialised care for premature and sick newborns (NICU)' },
+        { icon:'🩺', name:'Growth & Development Monitoring', desc:'Regular tracking of height, weight and developmental milestones' },
+        { icon:'🌡️', name:'Fever & Infection Management', desc:'Evidence-based treatment of childhood infections and fevers' },
+        { icon:'🧠', name:'Child Psychology Services', desc:'Emotional and behavioural support for children and families' },
+      ],
+      symptoms:['Persistent Fever 🌡️','Difficulty Breathing 😮‍💨','Poor Appetite 🍽️','Delayed Development 📏','Ear Pain 👂','Skin Rash 🔴','Frequent Crying 😢','Weight Loss ⚖️'],
+      tips:[
+        { icon:'🍎', title:'Balanced Nutrition',        desc:'Encourage fruits, vegetables and proteins for healthy growth.' },
+        { icon:'😴', title:'Adequate Sleep',            desc:'Children need 9–12 hours of sleep for brain and body development.' },
+        { icon:'💉', title:'Follow Vaccine Schedule',  desc:'Never skip vaccinations — they protect against serious diseases.' },
+        { icon:'🎮', title:'Limit Screen Time',         desc:'Keep screen time under 2 hours for school-age children daily.' },
+      ],
+      doctors:['Dr. Sarah Johnson'],
+      info:{ location:'Block D, Ground Floor', hours:'Mon–Sat: 7AM–8PM', emergency:'24/7 Available', phone:'555-3004' },
+    },
+    gynecology: {
+      icon:'👩', name:'Gynecology', color:'#fce7f3',
+      desc:'Our Gynecology department provides comprehensive women\'s health services from routine check-ups to advanced maternity care and minimally invasive gynecological surgeries.',
+      pills:['Women\'s Health','Maternity Care','Fertility','Menopause'],
+      stats:{ patients:'1.8K+', success:'97%', doctors:'3', beds:'22' },
+      conditions:[
+        { name:'PCOS',                  desc:'Polycystic ovary syndrome affecting hormones and fertility' },
+        { name:'Endometriosis',         desc:'Tissue grows outside the uterus causing pain and infertility' },
+        { name:'Pregnancy Care',        desc:'Antenatal, natal and postnatal care for mother and baby' },
+        { name:'Menstrual Disorders',   desc:'Irregular, painful or absent periods requiring treatment' },
+        { name:'Uterine Fibroids',      desc:'Non-cancerous growths in or around the uterus' },
+        { name:'Menopause',             desc:'Hormonal changes during natural end of menstruation' },
+        { name:'Cervical Cancer',       desc:'Cancer of the cervix, highly preventable with screening' },
+        { name:'Ovarian Cysts',         desc:'Fluid-filled sacs on the ovaries, often benign' },
+      ],
+      treatments:[
+        { icon:'🔬', name:'Pap Smear & Cervical Screening', desc:'Early detection of cervical abnormalities and cancer' },
+        { icon:'🩺', name:'Prenatal & Postnatal Care',      desc:'Complete maternity care from conception through delivery' },
+        { icon:'💊', name:'Hormone Replacement Therapy',    desc:'Relieves menopausal symptoms through hormonal balance' },
+        { icon:'🔧', name:'Laparoscopic Surgery',           desc:'Minimally invasive procedures for fibroids and cysts' },
+        { icon:'👶', name:'Fertility Treatments',           desc:'IVF, IUI and ovulation induction for couples' },
+      ],
+      symptoms:['Pelvic Pain 😣','Irregular Periods 📅','Unusual Discharge 💧','Breast Tenderness 🤱','Excessive Bleeding 🩸','Hot Flashes 🔥','Mood Changes 😔','Bloating 🫃'],
+      tips:[
+        { icon:'📅', title:'Regular Pap Smears',      desc:'Annual cervical screening can detect cancer in its earliest stages.' },
+        { icon:'🥦', title:'Iron-Rich Diet',           desc:'Women need more iron especially during menstruation. Eat leafy greens.' },
+        { icon:'🏃', title:'Stay Active',              desc:'Exercise reduces PCOS symptoms and supports hormonal balance.' },
+        { icon:'🧘', title:'Manage Hormonal Stress',  desc:'Yoga and meditation reduce cortisol which affects hormonal health.' },
+      ],
+      doctors:['Dr. Derlyn Aiden'],
+      info:{ location:'Block E, 2nd Floor', hours:'Mon–Sat: 8AM–6PM', emergency:'24/7 Available', phone:'555-3006' },
+    },
+    oncology: {
+      icon:'🎗️', name:'Oncology', color:'#fef3c7',
+      desc:'Our Oncology department provides compassionate and cutting-edge cancer care — from early detection and diagnosis through chemotherapy, radiation and surgical oncology.',
+      pills:['Cancer Diagnosis','Chemotherapy','Radiation Therapy','Palliative Care'],
+      stats:{ patients:'680+', success:'89%', doctors:'3', beds:'18' },
+      conditions:[
+        { name:'Breast Cancer',         desc:'Most common cancer in women, highly treatable when detected early' },
+        { name:'Lung Cancer',           desc:'Often linked to smoking; leading cause of cancer death worldwide' },
+        { name:'Leukemia',              desc:'Cancer of the blood and bone marrow affecting white blood cells' },
+        { name:'Colon Cancer',          desc:'Cancer of the large intestine, preventable with early screening' },
+        { name:'Lymphoma',              desc:'Cancer of the lymphatic system (Hodgkin\'s and Non-Hodgkin\'s)' },
+        { name:'Thyroid Cancer',        desc:'Usually slow-growing cancer of the thyroid gland' },
+        { name:'Cervical Cancer',       desc:'HPV-related cancer, preventable through vaccination and screening' },
+        { name:'Prostate Cancer',       desc:'Common in older men; often slow-growing and highly treatable' },
+      ],
+      treatments:[
+        { icon:'💊', name:'Chemotherapy',              desc:'Uses drugs to kill or slow the growth of cancer cells' },
+        { icon:'☢️', name:'Radiation Therapy',          desc:'High-energy rays targeted at tumour cells to destroy them' },
+        { icon:'🔬', name:'Targeted Therapy',           desc:'Drugs that specifically target cancer cell mechanisms' },
+        { icon:'🩺', name:'Surgical Oncology',          desc:'Removal of tumours and affected tissue through surgery' },
+        { icon:'❤️', name:'Palliative Care',            desc:'Focuses on pain relief and quality of life throughout treatment' },
+      ],
+      symptoms:['Unexplained Weight Loss ⚖️','Persistent Fatigue 😴','Unusual Lumps 🔴','Night Sweats 🌙','Persistent Cough 😷','Difficulty Swallowing 😣','Changes in Skin 🧴','Abnormal Bleeding 🩸'],
+      tips:[
+        { icon:'🚭', title:'Avoid Tobacco',             desc:'Smoking is the leading preventable cause of cancer worldwide.' },
+        { icon:'☀️', title:'Limit Sun Exposure',        desc:'Use SPF 30+ sunscreen and avoid peak UV hours to prevent skin cancer.' },
+        { icon:'🥗', title:'Anti-Cancer Diet',          desc:'Eat antioxidant-rich foods like berries, broccoli and green tea.' },
+        { icon:'🏥', title:'Regular Cancer Screenings', desc:'Early detection through mammograms, colonoscopy and PSA tests saves lives.' },
+      ],
+      doctors:['Dr. Michael Brown'],
+      info:{ location:'Block F, 3rd Floor', hours:'Mon–Fri: 8AM–5PM', emergency:'24/7 Available', phone:'555-3005' },
+    },
+  };
+
+  const allDoctors = [
+    { name:'Dr. James Wilson',  spec:'Cardiologist',       dept:'Cardiology',  exp:15, patients:142, rating:4.9, gender:'male',   bg:'#2563eb' },
+    { name:'Dr. Emily Clarke',  spec:'Neurologist',        dept:'Neurology',   exp:12, patients:98,  rating:4.8, gender:'female', bg:'#7c3aed' },
+    { name:'Dr. Robert Chen',   spec:'Orthopedic Surgeon', dept:'Orthopedics', exp:18, patients:176, rating:4.7, gender:'male',   bg:'#0891b2' },
+    { name:'Dr. Sarah Johnson', spec:'Pediatrician',       dept:'Pediatrics',  exp:9,  patients:234, rating:4.9, gender:'female', bg:'#16a34a' },
+    { name:'Dr. Derlyn Aiden',  spec:'Gynecologist',       dept:'Gynecology',  exp:11, patients:205, rating:4.9, gender:'female', bg:'#db2777' },
+    { name:'Dr. Michael Brown', spec:'Oncologist',         dept:'Oncology',    exp:20, patients:87,  rating:4.8, gender:'male',   bg:'#d97706' },
+  ];
+
+  // ── Load page from URL param ───────────────────────
+  const params  = new URLSearchParams(window.location.search);
+  const specKey = (params.get('spec') || 'cardiology').toLowerCase();
+  const spec    = allSpecialities[specKey] || allSpecialities.cardiology;
+
+  // ── Render page ────────────────────────────────────
+  function renderPage() {
+    document.title = `${spec.name} — Aiden Hospital`;
+
+    // Breadcrumb
+    document.getElementById('bc-name').textContent = spec.name;
+
+    // Hero
+    document.getElementById('hero-icon').textContent  = spec.icon;
+    document.getElementById('hero-title').textContent = spec.name;
+    document.getElementById('hero-desc').textContent  = spec.desc;
+    document.getElementById('hero-pills').innerHTML   = spec.pills.map(p => `<span class="hero-pill">${p}</span>`).join('');
+    document.getElementById('hero-stats').innerHTML   = `
+      <div class="hero-stat"><span class="n">${spec.stats.patients}</span><span class="l">Patients</span></div>
+      <div class="hero-stat"><span class="n">${spec.stats.success}</span><span class="l">Success Rate</span></div>
+      <div class="hero-stat"><span class="n">${spec.stats.doctors}</span><span class="l">Specialists</span></div>
+      <div class="hero-stat"><span class="n">${spec.stats.beds}</span><span class="l">Beds</span></div>`;
+
+    // Icon
+    document.getElementById('sc-icon-1').textContent = spec.icon;
+    document.getElementById('cond-count').textContent = spec.conditions.length + ' Conditions';
+
+    // Conditions
+    document.getElementById('conditions-grid').innerHTML = spec.conditions.map(c => `
+      <div class="cond-item">
+        <div class="cond-dot"></div>
+        <div><div class="cond-name">${c.name}</div><div class="cond-desc">${c.desc}</div></div>
+      </div>`).join('');
+
+    // Treatments
+    document.getElementById('treatment-list').innerHTML = spec.treatments.map(t => `
+      <div class="treatment-item">
+        <div class="treatment-icon">${t.icon}</div>
+        <div><div class="treatment-name">${t.name}</div><div class="treatment-desc">${t.desc}</div></div>
+      </div>`).join('');
+
+    // Symptoms
+    document.getElementById('symptoms-wrap').innerHTML = spec.symptoms.map(s => `
+      <div class="sym-pill">⚠️ ${s}</div>`).join('');
+
+    // Tips
+    document.getElementById('tips-grid').innerHTML = spec.tips.map(t => `
+      <div class="tip-card">
+        <div class="tip-icon">${t.icon}</div>
+        <div><div class="tip-title">${t.title}</div><div class="tip-desc">${t.desc}</div></div>
+      </div>`).join('');
+
+    // Sidebar doctors
+    document.getElementById('sb-doctors').innerHTML = spec.doctors.map(dn => {
+      const d = allDoctors.find(x => x.name === dn);
+      if (!d) return '';
+      const em = d.gender === 'female' ? '👩‍⚕️' : '👨‍⚕️';
+      const stars = '★'.repeat(Math.floor(d.rating));
+      return `<div class="sb-doc" onclick="openBookModalFor('${d.name}','${d.spec}','${d.gender}','${d.bg}')">
+        <div class="av" style="background:${d.bg}22;border:2px solid ${d.bg}">${em}</div>
+        <div>
+          <div class="dname">${d.name}</div>
+          <div class="dspec">${d.spec}</div>
+          <div class="dexp">${stars} ${d.rating} · ${d.exp} yrs · ${d.patients}+ patients</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    // Sidebar info
+    document.getElementById('sb-info').innerHTML = `
+      <div class="info-row"><div class="ico">📍</div><div><div class="lbl">Location</div><div class="val">${spec.info.location}</div></div></div>
+      <div class="info-row"><div class="ico">🕐</div><div><div class="lbl">OPD Hours</div><div class="val">${spec.info.hours}</div></div></div>
+      <div class="info-row"><div class="ico">🚨</div><div><div class="lbl">Emergency</div><div class="val">${spec.info.emergency}</div></div></div>
+      <div class="info-row"><div class="ico">📞</div><div><div class="lbl">Direct Line</div><div class="val">${spec.info.phone}</div></div></div>`;
+
+    // Other specialities switcher
+    document.getElementById('spec-switcher').innerHTML = Object.entries(allSpecialities)
+      .map(([key, s]) => `
+        <a href="speciality.html?spec=${key}" class="spec-switch-btn ${key === specKey ? 'active' : ''}">
+          <span class="em">${s.icon}</span>${s.name}
+        </a>`).join('');
+  }
+
+  // ── Modal ──────────────────────────────────────────
+  function openBookModalFor(name, sp, gender, bg) {
+    const em = gender === 'female' ? '👩‍⚕️' : '👨‍⚕️';
+    document.getElementById('modal-doc-banner').innerHTML = `
+      <div class="av" style="font-size:28px;width:50px;height:50px;background:${bg}22;border:2px solid ${bg};border-radius:50%;display:flex;align-items:center;justify-content:center">${em}</div>
+      <div><div class="dn">${name}</div><div class="ds">${sp}</div></div>`;
+    resetModal();
+    document.getElementById('booking-overlay').classList.add('open');
+  }
+
+  function openBookModal() {
+    const d = allDoctors.find(x => spec.doctors.includes(x.name));
+    if (d) openBookModalFor(d.name, d.spec, d.gender, d.bg);
+  }
+
+  function resetModal() {
+    document.getElementById('modal-form').style.display    = 'block';
+    document.getElementById('modal-success').style.display = 'none';
+    document.getElementById('modal-foot').style.display    = 'flex';
+    document.getElementById('m-name').value  = '';
+    document.getElementById('m-phone').value = '';
+    document.getElementById('m-date').value  = new Date().toISOString().split('T')[0];
+    document.getElementById('m-time').value  = '09:00';
+  }
+
+  function closeModal() { document.getElementById('booking-overlay').classList.remove('open'); }
+
+  function confirmModal() {
+    const name  = document.getElementById('m-name').value.trim();
+    const phone = document.getElementById('m-phone').value.trim();
+    if (!name)  { showToast('Please enter your name.');  return; }
+    if (!phone) { showToast('Please enter your phone.'); return; }
+    document.getElementById('modal-form').style.display    = 'none';
+    document.getElementById('modal-success').style.display = 'block';
+    document.getElementById('modal-foot').style.display    = 'none';
+    setTimeout(closeModal, 3000);
+  }
+
+  document.getElementById('booking-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ── Toast ──────────────────────────────────────────
+  function showToast(msg) {
+    document.getElementById('toast-msg').textContent = msg;
+    const t = document.getElementById('toast');
+    t.style.display = 'flex';
+    setTimeout(() => { t.style.display = 'none'; }, 3000);
+  }
+
+  // ── Init ──────────────────────────────────────────
+  renderPage();
+</script>
+</body>
+</html>

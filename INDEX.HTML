@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ & "C:\Program Files\nodejs\node.exe" server.js
+ <title>Aiden Hospital — Hospital Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ════════════ SIDEBAR ════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🏥</div>
+    <div>
+      <span style="font-size:19px;font-weight:900;letter-spacing:0.4px">Aiden Hospital</span>
+      <small style="display:block;font-size:9px;color:#38bdf8;letter-spacing:0.6px;margin-top:3px;font-style:italic">✦ TRUST LEADS TO BETTER HEALTH ✦</small>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <div class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">📊</span><span>Dashboard</span>
+    </div>
+
+    <div class="nav-section-label">Clinical</div>
+    <div class="nav-item" data-page="patients">
+      <span class="nav-icon">🧑‍⚕️</span><span>Patients</span>
+    </div>
+    <div class="nav-item" data-page="doctors">
+      <span class="nav-icon">👨‍⚕️</span><span>Doctors</span>
+    </div>
+    <div class="nav-item" data-page="appointments">
+      <span class="nav-icon">📅</span><span>Appointments</span>
+    </div>
+    <div class="nav-item" data-page="wards">
+      <span class="nav-icon">🛏️</span><span>Wards & Beds</span>
+    </div>
+
+    <div class="nav-section-label">Administration</div>
+    <div class="nav-item" data-page="billing">
+      <span class="nav-icon">💳</span><span>Billing</span>
+    </div>
+    <div class="nav-item" data-page="pharmacy">
+      <span class="nav-icon">💊</span><span>Pharmacy</span>
+    </div>
+    <div class="nav-item" data-page="staff">
+      <span class="nav-icon">👥</span><span>Staff</span>
+    </div>
+    <div class="nav-item" data-page="reports">
+      <span class="nav-icon">📈</span><span>Reports</span>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="avatar">A</div>
+    <div class="user-info">
+      <div class="user-name">Admin User</div>
+      <div class="user-role">Super Admin</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════════ MAIN ════════════ -->
+<div class="main">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1 id="page-title">Dashboard</h1>
+      <p id="page-subtitle">Welcome back! Here's what's happening today.</p>
+    </div>
+    <div class="topbar-right">
+      <button class="topbar-btn" title="Search" onclick="showToast('Search feature coming soon', 'info')">🔍</button>
+      <button class="topbar-btn" title="Notifications">
+        🔔<span class="badge">4</span>
+      </button>
+      <button class="topbar-btn" title="Settings" onclick="showToast('Settings coming soon', 'info')">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <div class="page-content">
+
+    <!-- ══════ DASHBOARD ══════ -->
+    <section class="page-section active" id="page-dashboard">
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">🧑‍⚕️</div>
+          <div>
+            <div class="stat-value" id="stat-patients">248</div>
+            <div class="stat-label">Total Patients</div>
+            <div class="stat-change up">▲ 12 this month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">👨‍⚕️</div>
+          <div>
+            <div class="stat-value" id="stat-doctors">42</div>
+            <div class="stat-label">Active Doctors</div>
+            <div class="stat-change up">▲ 3 new</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">📅</div>
+          <div>
+            <div class="stat-value" id="stat-appointments">18</div>
+            <div class="stat-label">Today's Appointments</div>
+            <div class="stat-change down">▼ 2 cancelled</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">🛏️</div>
+          <div>
+            <div class="stat-value" id="stat-beds">34/80</div>
+            <div class="stat-label">Beds Occupied</div>
+            <div class="stat-change up">43% occupancy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <div class="qa-card" onclick="navigate('patients'); openModal('add-patient-modal')">
+          <div class="qa-icon">➕</div>
+          <div class="qa-label">New Patient</div>
+        </div>
+        <div class="qa-card" onclick="navigate('appointments'); openModal('add-appointment-modal')">
+          <div class="qa-icon">📋</div>
+          <div class="qa-label">Book Appointment</div>
+        </div>
+        <div class="qa-card" onclick="navigate('billing'); openModal('add-bill-modal')">
+          <div class="qa-icon">🧾</div>
+          <div class="qa-label">Generate Bill</div>
+        </div>
+        <div class="qa-card" onclick="navigate('pharmacy')">
+          <div class="qa-icon">💊</div>
+          <div class="qa-label">Pharmacy</div>
+        </div>
+      </div>
+
+      <!-- Charts + Today's Schedule -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Patient Admissions (Last 7 Days)</span>
+            <span class="pill pill-blue">Weekly</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="admissionsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Today's Schedule</span>
+            <span class="pill pill-orange">April 14</span>
+          </div>
+          <div class="card-body">
+            <div class="appointment-list" id="dashboard-schedule"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Department stats + bed overview -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Department Occupancy</span>
+          </div>
+          <div class="card-body">
+            <div id="dept-stats"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Revenue Overview</span>
+            <span class="pill pill-green">This Month</span>
+          </div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════ PATIENTS ══════ -->
+    <section class="page-section" id="page-patients">
+      <div class="page-title-row">
+        <div>
+          <h2>Patient Management</h2>
+          <p>Manage patient records and medical history</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-patient-modal')">➕ Add Patient</button>
+      </div>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            🔍 <input type="text" id="patient-search" placeholder="Search patients…" oninput="filterPatients()" />
+          </div>
+          <div style="display:flex;gap:8px">
+            <select class="btn btn-outline" id="patient-filter-status" onchange="filterPatients()">
+              <option value="">All Status</option>
+              <option value="Admitted">Admitted</option>
+              <option value="Outpatient">Outpatient</option>
+              <option value="Discharged">Discharged</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>ID</th>
+                <th>Age/Gender</th>
+                <th>Blood Group</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Admitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="patients-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ DOCTORS ══════ -->
+    <section class="page-section" id="page-doctors">
+      <div class="page-title-row">
+        <div>
+          <h2>Doctor Management</h2>
+          <p>Manage medical staff and schedules</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline" id="dr-add-appt-btn" style="display:none" onclick="openModal('add-appointment-modal')">📅 Book Appointment</button>
+          <button class="btn btn-primary" id="dr-add-doc-btn"  onclick="openModal('add-doctor-modal')">➕ Add Doctor</button>
+        </div>
+      </div>
+
+      <!-- Doctor page tabs -->
+      <div class="tabs" style="margin-bottom:22px">
+        <button class="tab-btn active" onclick="switchDoctorTab('doctors', this)">👨‍⚕️ Doctors</button>
+        <button class="tab-btn"        onclick="switchDoctorTab('appointments', this)">📅 Appointments</button>
+      </div>
+
+      <!-- Tab: Doctors Grid -->
+      <div id="dr-tab-doctors">
+        <div class="three-col" id="doctors-grid"></div>
+      </div>
+
+      <!-- Tab: Appointments -->
+      <div id="dr-tab-appointments" style="display:none">
+
+        <!-- Stats row -->
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:22px" id="dr-appt-stats"></div>
+
+        <div class="card">
+          <div class="table-toolbar">
+            <div class="search-box">
+              🔍 <input type="text" id="dr-appt-search" placeholder="Search by patient or doctor…" oninput="renderDrAppointments()" />
+            </div>
+            <div style="display:flex;gap:8px">
+              <select class="btn btn-outline" id="dr-appt-filter-status" onchange="renderDrAppointments()">
+                <option value="">All Status</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <select class="btn btn-outline" id="dr-appt-filter-doctor" onchange="renderDrAppointments()">
+                <option value="">All Doctors</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Department</th>
+                  <th>Date & Time</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dr-appointments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════ APPOINTMENTS ══════ -->
+    <section class="page-section" id="page-appointments">
+      <div class="page-title-row">
+        <div>
+          <h2>Appointments</h2>
+          <p>Schedule and manage patient appointments</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-appointment-modal')">📅 Book Appointment</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterAppointments('All', this)">All</button>
+        <button class="tab-btn" onclick="filterAppointments('Scheduled', this)">Scheduled</button>
+        <button class="tab-btn" onclick="filterAppointments('Completed', this)">Completed</button>
+        <button class="tab-btn" onclick="filterAppointments('Cancelled', this)">Cancelled</button>
+      </div>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            🔍 <input type="text" id="appt-search" placeholder="Search appointments…" oninput="filterAppointmentsSearch()" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Date & Time</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ WARDS & BEDS ══════ -->
+    <section class="page-section" id="page-wards">
+      <div class="page-title-row">
+        <div>
+          <h2>Wards & Beds</h2>
+          <p>Real-time bed availability and ward management</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div><div class="stat-value" id="bed-avail">46</div><div class="stat-label">Available</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">🛏️</div>
+          <div><div class="stat-value" id="bed-occ">34</div><div class="stat-label">Occupied</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">📋</div>
+          <div><div class="stat-value" id="bed-res">8</div><div class="stat-label">Reserved</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">🔧</div>
+          <div><div class="stat-value" id="bed-maint">4</div><div class="stat-label">Maintenance</div></div>
+        </div>
+      </div>
+
+      <div id="wards-container"></div>
+    </section>
+
+    <!-- ══════ BILLING ══════ -->
+    <section class="page-section" id="page-billing">
+      <div class="page-title-row">
+        <div>
+          <h2>Billing & Invoicing</h2>
+          <p>Manage patient bills and payments</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-bill-modal')">🧾 New Invoice</button>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:22px">
+        <div class="stat-card">
+          <div class="stat-icon green">💰</div>
+          <div>
+            <div class="stat-value">$48,230</div>
+            <div class="stat-label">Total Revenue (Month)</div>
+            <div class="stat-change up">▲ 8% vs last month</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">⏳</div>
+          <div>
+            <div class="stat-value">$12,450</div>
+            <div class="stat-label">Pending Payments</div>
+            <div class="stat-change down">18 invoices</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">❌</div>
+          <div>
+            <div class="stat-value">$3,200</div>
+            <div class="stat-label">Overdue</div>
+            <div class="stat-change down">5 invoices</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            🔍 <input type="text" id="bill-search" placeholder="Search invoices…" oninput="filterBills()" />
+          </div>
+          <div style="display:flex;gap:8px">
+            <select class="btn btn-outline" id="bill-filter-status" onchange="filterBills()">
+              <option value="">All Status</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Overdue">Overdue</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>Patient</th>
+                <th>Department</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="billing-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ PHARMACY ══════ -->
+    <section class="page-section" id="page-pharmacy">
+      <div class="page-title-row">
+        <div>
+          <h2>Pharmacy</h2>
+          <p>Manage medicines and prescriptions</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-medicine-modal')">➕ Add Medicine</button>
+      </div>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            🔍 <input type="text" id="pharma-search" placeholder="Search medicines…" oninput="filterMedicines()" />
+          </div>
+          <div style="display:flex;gap:8px">
+            <select class="btn btn-outline" id="pharma-filter" onchange="filterMedicines()">
+              <option value="">All Categories</option>
+              <option value="Antibiotic">Antibiotic</option>
+              <option value="Analgesic">Analgesic</option>
+              <option value="Antihypertensive">Antihypertensive</option>
+              <option value="Vitamin">Vitamin</option>
+              <option value="Antidiabetic">Antidiabetic</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th>Category</th>
+                <th>Stock</th>
+                <th>Unit Price</th>
+                <th>Expiry</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="pharmacy-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ STAFF ══════ -->
+    <section class="page-section" id="page-staff">
+      <div class="page-title-row">
+        <div>
+          <h2>Staff Management</h2>
+          <p>Manage all hospital staff</p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('add-staff-modal')">➕ Add Staff</button>
+      </div>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <div class="search-box">
+            🔍 <input type="text" id="staff-search" placeholder="Search staff…" oninput="filterStaff()" />
+          </div>
+          <div style="display:flex;gap:8px">
+            <select class="btn btn-outline" id="staff-filter" onchange="filterStaff()">
+              <option value="">All Roles</option>
+              <option value="Nurse">Nurse</option>
+              <option value="Technician">Technician</option>
+              <option value="Receptionist">Receptionist</option>
+              <option value="Pharmacist">Pharmacist</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff</th>
+                <th>ID</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Shift</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="staff-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ REPORTS ══════ -->
+    <section class="page-section" id="page-reports">
+      <div class="page-title-row">
+        <div>
+          <h2>Reports & Analytics</h2>
+          <p>Hospital performance metrics</p>
+        </div>
+        <button class="btn btn-outline" onclick="showToast('Exporting PDF...', 'info')">📄 Export PDF</button>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom:22px">
+        <div class="stat-card">
+          <div class="stat-icon blue">👥</div>
+          <div><div class="stat-value">1,284</div><div class="stat-label">Total Patients (Year)</div><div class="stat-change up">▲ 18%</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div><div class="stat-value">94.2%</div><div class="stat-label">Recovery Rate</div><div class="stat-change up">▲ 2.1%</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">⭐</div>
+          <div><div class="stat-value">4.7/5</div><div class="stat-label">Patient Satisfaction</div><div class="stat-change up">▲ 0.2</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">💰</div>
+          <div><div class="stat-value">$578K</div><div class="stat-label">Annual Revenue</div><div class="stat-change up">▲ 12%</div></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Monthly Patient Visits</span></div>
+          <div class="card-body">
+            <div class="chart-container"><canvas id="monthlyChart"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Revenue by Department</span></div>
+          <div class="card-body">
+            <div class="chart-container"><canvas id="deptRevenueChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-content -->
+</div><!-- /main -->
+
+<!-- ════════════ MODALS ════════════ -->
+
+<!-- Add Patient -->
+<div class="modal-overlay" id="add-patient-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🧑‍⚕️ Register New Patient</h3>
+      <button class="modal-close" onclick="closeModal('add-patient-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>First Name</label><input type="text" id="p-fname" placeholder="John" /></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="p-lname" placeholder="Doe" /></div>
+        <div class="form-group"><label>Date of Birth</label><input type="date" id="p-dob" /></div>
+        <div class="form-group"><label>Gender</label>
+          <select id="p-gender">
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Blood Group</label>
+          <select id="p-blood">
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Phone</label><input type="text" id="p-phone" placeholder="+1 555 0000" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="p-email" placeholder="john@email.com" /></div>
+        <div class="form-group"><label>Department</label>
+          <select id="p-dept">
+            <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option>
+            <option>Pediatrics</option><option>Oncology</option><option>General Surgery</option><option>Emergency</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Status</label>
+          <select id="p-status">
+            <option>Admitted</option><option>Outpatient</option><option>Discharged</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Emergency Contact</label><input type="text" id="p-emergency" placeholder="Contact name & phone" /></div>
+        <div class="form-group span-2"><label>Address</label><input type="text" id="p-address" placeholder="123 Main St, City, State" /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('add-patient-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addPatient()">Register Patient</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Doctor -->
+<div class="modal-overlay" id="add-doctor-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>👨‍⚕️ Add New Doctor</h3>
+      <button class="modal-close" onclick="closeModal('add-doctor-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>First Name</label><input type="text" id="d-fname" placeholder="Dr. Sarah" /></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="d-lname" placeholder="Connor" /></div>
+        <div class="form-group"><label>Specialization</label>
+          <select id="d-spec">
+            <option>Cardiologist</option><option>Neurologist</option><option>Orthopedic Surgeon</option>
+            <option>Pediatrician</option><option>Oncologist</option><option>General Surgeon</option>
+            <option>Radiologist</option><option>Anesthesiologist</option><option>Dermatologist</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Department</label>
+          <select id="d-dept">
+            <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option>
+            <option>Pediatrics</option><option>Oncology</option><option>General Surgery</option><option>Emergency</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Phone</label><input type="text" id="d-phone" placeholder="+1 555 0000" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="d-email" placeholder="doctor@hospital.com" /></div>
+        <div class="form-group"><label>Experience (yrs)</label><input type="number" id="d-exp" placeholder="10" min="0" /></div>
+        <div class="form-group"><label>Availability</label>
+          <select id="d-avail">
+            <option>Mon–Fri</option><option>Mon–Sat</option><option>Weekends</option><option>On Call</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('add-doctor-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addDoctor()">Add Doctor</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Appointment -->
+<div class="modal-overlay" id="add-appointment-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📅 Book Appointment</h3>
+      <button class="modal-close" onclick="closeModal('add-appointment-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Patient Name</label><input type="text" id="a-patient" placeholder="Patient name" /></div>
+        <div class="form-group"><label>Doctor</label>
+          <select id="a-doctor">
+            <option>Dr. James Wilson</option><option>Dr. Emily Clarke</option>
+            <option>Dr. Robert Chen</option><option>Dr. Sarah Johnson</option>
+            <option>Dr. Michael Brown</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Department</label>
+          <select id="a-dept">
+            <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option>
+            <option>Pediatrics</option><option>Oncology</option><option>General Surgery</option><option>Emergency</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Type</label>
+          <select id="a-type">
+            <option>Consultation</option><option>Follow-Up</option><option>Emergency</option>
+            <option>Routine Checkup</option><option>Surgery</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Date</label><input type="date" id="a-date" /></div>
+        <div class="form-group"><label>Time</label><input type="time" id="a-time" /></div>
+        <div class="form-group span-2"><label>Notes</label><textarea id="a-notes" placeholder="Additional notes…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('add-appointment-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addAppointment()">Book Appointment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Bill -->
+<div class="modal-overlay" id="add-bill-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🧾 Generate Invoice</h3>
+      <button class="modal-close" onclick="closeModal('add-bill-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Patient Name</label><input type="text" id="b-patient" placeholder="Patient name" /></div>
+        <div class="form-group"><label>Department</label>
+          <select id="b-dept">
+            <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option>
+            <option>Pediatrics</option><option>Oncology</option><option>General Surgery</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Consultation Fee ($)</label><input type="number" id="b-consult" placeholder="150" /></div>
+        <div class="form-group"><label>Medicine Cost ($)</label><input type="number" id="b-medicine" placeholder="80" /></div>
+        <div class="form-group"><label>Lab Tests ($)</label><input type="number" id="b-lab" placeholder="200" /></div>
+        <div class="form-group"><label>Room Charges ($)</label><input type="number" id="b-room" placeholder="500" /></div>
+        <div class="form-group"><label>Invoice Date</label><input type="date" id="b-date" /></div>
+        <div class="form-group"><label>Payment Status</label>
+          <select id="b-status">
+            <option>Pending</option><option>Paid</option><option>Overdue</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('add-bill-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addBill()">Generate Invoice</button>
+    </div>
+  </div>
+</div>
+
+<!-- Doctor Profile -->
+<div class="modal-overlay" id="doctor-profile-modal">
+  <div class="modal" style="max-width:660px">
+    <div class="modal-header" style="border:none;padding-bottom:0">
+      <div></div>
+      <button class="modal-close" onclick="closeModal('doctor-profile-modal')">✕</button>
+    </div>
+    <div class="modal-body" style="padding-top:0">
+
+      <!-- Profile Header -->
+      <div id="dp-header" style="text-align:center;padding:10px 0 22px">
+        <div id="dp-avatar" style="width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;margin:0 auto 14px;border:4px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,0.15)"></div>
+        <div id="dp-name"  style="font-size:20px;font-weight:800"></div>
+        <div id="dp-spec"  style="font-size:13px;color:#64748b;margin-top:4px"></div>
+        <div id="dp-badges" style="display:flex;gap:8px;justify-content:center;margin-top:10px"></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" style="margin-bottom:18px">
+        <button class="tab-btn active" onclick="switchDpTab('overview', this)">Overview</button>
+        <button class="tab-btn" onclick="switchDpTab('contact',  this)">Contact</button>
+        <button class="tab-btn" onclick="switchDpTab('schedule', this)">Schedule</button>
+        <button class="tab-btn" onclick="switchDpTab('book',     this)">📅 Book Appointment</button>
+      </div>
+
+      <!-- Tab: Overview -->
+      <div id="dp-tab-overview">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px">
+          <div style="background:#f1f5f9;border-radius:10px;padding:14px;text-align:center">
+            <div id="dp-patients" style="font-size:22px;font-weight:800;color:#2563eb"></div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:3px">Total Patients</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:10px;padding:14px;text-align:center">
+            <div id="dp-exp" style="font-size:22px;font-weight:800;color:#16a34a"></div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:3px">Years Experience</div>
+          </div>
+          <div style="background:#f1f5f9;border-radius:10px;padding:14px;text-align:center">
+            <div id="dp-rating" style="font-size:22px;font-weight:800;color:#d97706"></div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:3px">Patient Rating</div>
+          </div>
+        </div>
+        <div style="background:#f8fafc;border-radius:10px;padding:16px">
+          <div style="font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px">Details</div>
+          <div id="dp-details" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Contact -->
+      <div id="dp-tab-contact" style="display:none">
+        <div style="display:flex;flex-direction:column;gap:12px" id="dp-contact-info"></div>
+      </div>
+
+      <!-- Tab: Schedule -->
+      <div id="dp-tab-schedule" style="display:none">
+        <div id="dp-schedule-list"></div>
+      </div>
+
+      <!-- Tab: Book Appointment -->
+      <div id="dp-tab-book" style="display:none">
+        <div style="background:#eff6ff;border-radius:10px;padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px">
+          <span style="font-size:20px">📅</span>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#1e40af">Booking with <span id="dp-book-drname"></span></div>
+            <div style="font-size:12px;color:#3b82f6;margin-top:2px"><span id="dp-book-spec"></span> · <span id="dp-book-avail"></span></div>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Patient Name</label>
+            <input type="text" id="dp-book-patient" placeholder="Enter patient name" />
+          </div>
+          <div class="form-group">
+            <label>Appointment Type</label>
+            <select id="dp-book-type">
+              <option>Consultation</option>
+              <option>Follow-Up</option>
+              <option>Routine Checkup</option>
+              <option>Emergency</option>
+              <option>Surgery</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="dp-book-date" />
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <input type="time" id="dp-book-time" />
+          </div>
+          <div class="form-group span-2">
+            <label>Notes</label>
+            <textarea id="dp-book-notes" placeholder="Describe symptoms or reason for visit…"></textarea>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('doctor-profile-modal')">Close</button>
+      <button class="btn btn-primary" id="dp-book-btn" style="display:none" onclick="bookFromProfile()">Confirm Booking</button>
+      <button class="btn btn-primary" id="dp-edit-btn" onclick="showToast('Edit feature coming soon','info')">Edit Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Medicine -->
+<div class="modal-overlay" id="add-medicine-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>💊 Add Medicine</h3>
+      <button class="modal-close" onclick="closeModal('add-medicine-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Medicine Name</label><input type="text" id="m-name" placeholder="Amoxicillin" /></div>
+        <div class="form-group"><label>Category</label>
+          <select id="m-cat">
+            <option>Antibiotic</option><option>Analgesic</option><option>Antihypertensive</option>
+            <option>Vitamin</option><option>Antidiabetic</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Stock Quantity</label><input type="number" id="m-stock" placeholder="500" /></div>
+        <div class="form-group"><label>Unit Price ($)</label><input type="number" id="m-price" step="0.01" placeholder="2.50" /></div>
+        <div class="form-group"><label>Expiry Date</label><input type="date" id="m-expiry" /></div>
+        <div class="form-group"><label>Manufacturer</label><input type="text" id="m-mfr" placeholder="PharmaCorp Inc." /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('add-medicine-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addMedicine()">Add Medicine</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Staff -->
+<div class="modal-overlay" id="add-staff-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>👥 Add Staff Member</h3>
+      <button class="modal-close" onclick="closeModal('add-staff-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>First Name</label><input type="text" id="s-fname" placeholder="Jane" /></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="s-lname" placeholder="Smith" /></div>
+        <div class="form-group"><label>Role</label>
+          <select id="s-role">
+            <option>Nurse</option><option>Technician</option><option>Receptionist</option>
+            <option>Pharmacist</option><option>Admin</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Department</label>
+          <select id="s-dept">
+            <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option>
+            <option>Pediatrics</option><option>Pharmacy</option><option>Reception</option><option>Administration</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Phone</label><input type="text" id="s-phone" placeholder="+1 555 0000" /></div>
+        <div class="form-group"><label>Email</label><input type="email" id="s-email" placeholder="staff@hospital.com" /></div>
+        <div class="form-group"><label>Shift</label>
+          <select id="s-shift">
+            <option>Morning (6am–2pm)</option><option>Afternoon (2pm–10pm)</option><option>Night (10pm–6am)</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Join Date</label><input type="date" id="s-join" /></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('add-staff-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="addStaff()">Add Staff</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="INDEX.JS"></script>
+</body>
+</html>

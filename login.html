@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aiden Hospital — Login</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #154360, #1a5276, #2980b9);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-wrapper {
+      display: flex;
+      width: 900px;
+      min-height: 520px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    }
+
+    /* LEFT PANEL */
+    .login-left {
+      flex: 1;
+      background: linear-gradient(180deg, #154360, #1a5276);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 36px;
+      text-align: center;
+      color: #fff;
+    }
+    .login-left img {
+      width: 180px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+    .login-left h2 {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .login-left p {
+      font-size: 13px;
+      opacity: 0.8;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .login-left .tagline {
+      font-size: 11px;
+      font-style: italic;
+      color: #a9cce3;
+      letter-spacing: 0.6px;
+    }
+    .features {
+      margin-top: 24px;
+      text-align: left;
+      width: 100%;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      opacity: 0.85;
+    }
+    .feature-item span { font-size: 18px; }
+
+    /* RIGHT PANEL */
+    .login-right {
+      width: 380px;
+      background: #fff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-right h3 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #1a5276;
+      margin-bottom: 6px;
+    }
+    .login-right .sub {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #1e293b;
+      transition: border 0.2s;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: #1a5276;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #1a5276, #2980b9);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+    .btn-login:hover { opacity: 0.9; }
+
+    .error-msg {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .back-link a {
+      color: #1a5276;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back-link a:hover { text-decoration: underline; }
+
+    .role-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .role-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .role-badge.admin  { background: #dbeafe; color: #1d4ed8; }
+    .role-badge.doctor { background: #dcfce7; color: #15803d; }
+    .role-badge.staff  { background: #fef9c3; color: #a16207; }
+  </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  <!-- LEFT -->
+  <div class="login-left">
+    <img src="logo.jpeg" alt="Aiden Hospital">
+    <h2>Aiden Hospital</h2>
+    <p>Secure staff portal for managing patients, appointments, billing and more.</p>
+    <div class="tagline">✦ TRUST LEADS TO BETTER HEALTH ✦</div>
+    <div class="features">
+      <div class="feature-item"><span>🏥</span> Patient Management</div>
+      <div class="feature-item"><span>👨‍⚕️</span> Doctor Schedules</div>
+      <div class="feature-item"><span>📅</span> Appointment Booking</div>
+      <div class="feature-item"><span>💊</span> Pharmacy & Billing</div>
+      <div class="feature-item"><span>🔒</span> Secure & Private</div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="login-right">
+    <h3>Welcome Back!</h3>
+    <p class="sub">Sign in to access the admin panel</p>
+
+    <div class="role-badges">
+      <span class="role-badge admin">Admin</span>
+      <span class="role-badge doctor">Doctor</span>
+      <span class="role-badge staff">Staff</span>
+    </div>
+
+    <div class="error-msg" id="error-msg">Invalid username or password</div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Enter your username" />
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Enter your password" />
+    </div>
+
+    <div class="form-group">
+      <label>Role</label>
+      <select id="role">
+        <option value="admin">Admin</option>
+        <option value="doctor">Doctor</option>
+        <option value="receptionist">Receptionist</option>
+        <option value="pharmacist">Pharmacist</option>
+      </select>
+    </div>
+
+    <button class="btn-login" onclick="login()">Sign In →</button>
+
+    <div class="back-link">
+      <a href="landing.html">← Back to Home</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  async function login() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const role     = document.getElementById('role').value;
+    const errorMsg = document.getElementById('error-msg');
+
+    if (!username || !password) {
+      errorMsg.textContent = 'Please enter username and password';
+      errorMsg.style.display = 'block';
+      return;
+    }
+
+    try {
+      const res  = await fetch('/api/auth/login', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ username, password, role }),
+      });
+      const json = await res.json();
+
+      if (json.success) {
+        localStorage.setItem('token',    json.data.token);
+        localStorage.setItem('username', json.data.user.username);
+        localStorage.setItem('role',     json.data.user.role);
+        localStorage.setItem('name',     json.data.user.fname + ' ' + json.data.user.lname);
+        window.location.href = 'INDEX.HTML';
+      } else {
+        errorMsg.textContent   = json.msg || 'Invalid username or password';
+        errorMsg.style.display = 'block';
+      }
+    } catch(e) {
+      errorMsg.textContent   = 'Server error. Please try again.';
+      errorMsg.style.display = 'block';
+    }
+  }
+
+  // Allow Enter key to login
+  document.addEventListener('keypress', e => {
+    if (e.key === 'Enter') login();
+  });
+</script>
+
+</body>
+</html>
